@@ -146,26 +146,12 @@
   <div><button id="syncBtn" style="background:#ffd166;color:#111;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Aktualisieren</button></div>
   <div><label>Status</label><span id="syncStatus" style="color:#93a3c8;font-size:12.5px">eingebettete Daten aktiv</span></div>
 </div>
-<details style="margin:0 0 12px 0;background:#101830;border:1px solid #2b3a67;border-radius:10px;padding:8px 14px;font-size:12.5px;color:#93a3c8">
-  <summary style="cursor:pointer;color:#ffd166;font-weight:600">Anleitung: Wie der SL die Daten fuer alle Spieler aktuell haelt</summary>
-  <div style="line-height:1.7;padding:6px 2px">
-    1. Der SL legt eine Datei <b style="color:#fff">daten.json</b> an (Schema: siehe unten) und laedt sie in ein GitHub-Repository oder einen Gist.<br>
-    2. Er kopiert den <b style="color:#fff">Raw-Link</b> (raw.githubusercontent.com/...) und schickt ihn den Spielern.<br>
-    3. Die Daten-URL ist bereits voreingestellt. Beim &Ouml;ffnen der Datei, auf Klick auf &bdquo;Aktualisieren&ldquo; und automatisch alle 5 Minuten werden die neuesten Daten geladen (eigene &Auml;nderungen der URL werden im Browser gespeichert).<br>
-    4. Ohne URL (oder offline) funktionieren die eingebetteten Daten vom <span id="embedStamp"></span> weiter.<br>
-    <b style="color:#fff">Schema daten.json:</b> <code style="color:#ffd166">{"updatedAt":"...","version":1,"worlds":[...],"gueter":[...],"routes":{...},"story":[{termin,titel,status,text,geheim:false},...],"personen":[...],"bekannteWelten":[...],"chars":[...],"spiel":{"jahr":1105,"tagImJahr":192,"refDatum":"2026-12-04","ortszeit":"..."},"news":[{welt,tag,text},...],"ship":{...}}</code><br>
-    <b style="color:#fff">Spielzeit:</b> Fristen und F&auml;lligkeiten laufen gegen <i>spiel.refDatum</i> (das echte Datum, das dem aktuellen Spieltag entspricht) &ndash; der SL schiebt es mit der Spielzeit weiter, dann &bdquo;altert&ldquo; die Kampagne realit&auml;tsgetreu.<br>
-    <b style="color:#fff">Geheim-Eintr&auml;ge:</b> Eintr&auml;ge mit <code style="color:#ffd166">"geheim": true</code> (story/personen/bekannteWelten/chars) sind f&uuml;r Spieler unsichtbar; der SL sieht sie in der Konsole mit dem Schloss-Schalter (SL-Modus, oben rechts).<br>
-    <b style="color:#fff">Portraits:</b> Die Besatzungsbilder (portrait-nanette.jpg, portrait-cameron.jpg, portrait-kimberly.jpg) einfach neben daten.json ins selbe GitHub-Repo/Gist-Verzeichnis hochladen &ndash; sie werden automatisch &uuml;ber die Daten-URL geladen.<br>
-    &Auml;ndern sich im Spiel Weltdaten, Preise oder die Kampagnenroute, aktualisiert der SL nur diese eine Datei &ndash; alle Spieler sehen es sofort.
-  </div>
-</details>
 
 <div id="topbar">
   <div id="sternzeit">&#128197; …</div>
   <div id="livestatus" title="Echtzeit-Verbindung zum SL (Live-Highlights)"><span id="liveDot"></span></div>
   <div id="gsearchWrap">
-    <input id="gsearch" type="text" placeholder="&#128269;  Suchen: Welten, Personen, Story, Güter, Schiff …" autocomplete="off" />
+    <input id="gsearch" type="text" placeholder="&#128269;  Suchen: Welten, Personen, Story, Güter, Schiff, Archiv …" autocomplete="off" />
     <div id="gsearchResults" style="display:none"></div>
   </div>
   <div class="lyrchk" title="Geheime SL-Einträge sind in dieser Spieler-Version dauerhaft ausgeblendet">&#128274; Spieler-Version (SL-Geheimnisse gefiltert)</div>
@@ -180,6 +166,7 @@
   <div class="tab" id="tabStory" onclick="setMode('story')">&#128214; Spielstory</div>
   <div class="tab" id="tabKontakte" onclick="setMode('kontakte')">&#128100; Personen &amp; Welten</div>
   <div class="tab" id="tabShip" onclick="setMode('ship')">&#128741; HighnDry</div>
+  <div class="tab" id="tabArchiv" onclick="setMode('archiv')">&#128218; Archiv &amp; Suche</div>
 </div>
 
 <!-- ===== HEUTE AN BORD ===== -->
@@ -323,6 +310,19 @@
   <div id="shipSchaden"></div>
   <div id="shipFeinde"></div>
   <div id="shipLog"></div>
+</div>
+
+<!-- ===== ARCHIV & SUCHE ===== -->
+<div class="panel" id="pArchiv">
+  <div class="bar" style="align-items:center">
+    <div style="flex:1;min-width:260px"><label>Frage oder Begriff</label>
+      <input type="text" id="archivQ" placeholder="z. B. wie oft haben wir Anders Cesari getroffen? · Kimberly · wie viele credits?" style="width:100%;background:#1a2547;color:#fff;border:1px solid #2b3a67;border-radius:8px;padding:8px 10px;font-size:13.5px" /></div>
+    <div><button id="archivBtn" style="background:#ffd166;color:#111;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Suchen</button></div>
+    <div><label>Status</label><span id="archivStatus" style="color:#93a3c8;font-size:12.5px">Archiv wird bei der ersten Suche geladen</span></div>
+  </div>
+  <div class="note" style="margin:0 0 12px 0">Durchsucht alle Session-Protokolle, den Spiel-Kalender und die Geld-Buchungen der Kampagne. Antworten auf &bdquo;wie oft &hellip;?&ldquo; und &bdquo;wie viel credits &hellip;?&ldquo; stehen oben als Kärtchen, darunter die Treffer mit Hervorhebung.</div>
+  <div id="archivAntwort"></div>
+  <div id="archivResults"></div>
 </div>
 
 
@@ -986,7 +986,8 @@ var gsr = document.getElementById("gsearchResults");
 document.getElementById("gsearch").oninput = function () {
   var q = this.value.trim().toLowerCase();
   if (q.length < 2) { gsr.style.display = "none"; return; }
-  LASTHITS = SIDX.filter(function (x) { return x.hay.indexOf(q) !== -1; }).slice(0, 14);
+  LASTHITS = SIDX.filter(function (x) { return x.hay.indexOf(q) !== -1; }).slice(0, 13);
+  LASTHITS.push({ kind: "Archiv", label: "\u201E" + q + "\u201C im Archiv suchen", sub: "Protokolle \u00b7 Kalender \u00b7 Buchungen", hay: q, act: function () { setMode("archiv"); document.getElementById("archivQ").value = q; archivSuchen(); } });
   gsr.innerHTML = LASTHITS.map(function (x, i) {
     return "<div class='gres' onclick='SIDXact(" + i + ")'><span class='gkind'>" + x.kind + "</span><span><b style='color:#fff'>" + esc(x.label) + "</b> <span style='color:#8ea0cc;font-size:11.5px'>" + esc(x.sub || "") + "</span></span></div>";
   }).join("") || "<div class='gres'><span class='gkind'>?</span><span style='color:#93a3c8'>Keine Treffer</span></div>";
@@ -1174,6 +1175,8 @@ function setMode(m) {
   document.getElementById("pKontakte").className = "panel" + (m === "kontakte" ? " active" : "");
   document.getElementById("pShip").className = "panel" + (m === "ship" ? " active" : "");
   document.getElementById("pNotes").className = "panel" + (m === "notes" ? " active" : "");
+  document.getElementById("tabArchiv").className = "tab" + (m === "archiv" ? " active" : "");
+  document.getElementById("pArchiv").className = "panel" + (m === "archiv" ? " active" : "");
   document.getElementById("legend").innerHTML =
     "<span class='dot' style='background:#22c58b'></span>Gewählte Route" +
     Object.keys(POLC).map(function (k) { return "<span class='dot' style='background:" + POLC[k] + "'></span>" + POLN[k]; }).join("") +
@@ -1451,14 +1454,228 @@ function submitNotizen() {
   } catch (e) { fallback(); }
 }
 
+// ---------- ARCHIV & SUCHE (kampagne/-Daten aus dem Repo, lazy geladen) ----------
+var ARCHIV = null, ARCHIV_LADE = false, ARCHIV_STATUS = "";
+var ARCHIV_STOPP = ["wie", "oft", "haben", "habt", "wir", "der", "die", "das", "den", "dem", "ein", "eine", "einen", "und", "oder", "ist", "war", "waren", "was", "wann", "wo", "viel", "viele", "man", "hat", "hatte", "im", "am", "fuer", "für", "mit", "von", "zum", "zur", "es", "er", "sie", "uns", "unser", "unsere", "wurde", "worden", "sein", "seine", "ihre", "mal", "schon", "gibt", "alle", "beim", "nach", "uber", "über", "an"];
+function setArchivStatus(s) { document.getElementById("archivStatus").textContent = s; }
+function archivParseCSV(text) {
+  var rows = [], row = [], f = "", q = false;
+  for (var i = 0; i < text.length; i++) {
+    var c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { f += '"'; i++; }
+      else if (c === '"') { q = false; }
+      else f += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  var head = rows.shift();
+  return rows.filter(function (r) { return r.length === head.length; }).map(function (r) {
+    var o = {}; head.forEach(function (h, j) { o[h] = r[j]; }); return o;
+  });
+}
+function archivBases() {
+  var bases = [];
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    bases.push(location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""));
+  }
+  var du = "";
+  try { du = localStorage.getItem("highndry_dataUrl") || ""; } catch (e) {}
+  if (!du && typeof DEFAULT_URL !== "undefined") du = DEFAULT_URL;
+  du = du.replace(/daten\.json.*$/, "");
+  if (du && bases.indexOf(du) === -1) bases.push(du);
+  var rawBase = "https://raw.githubusercontent.com/TravellingBand/Scouting/refs/heads/main/";
+  if (bases.indexOf(rawBase) === -1) bases.push(rawBase);
+  return bases;
+}
+function archivFetch(path) {
+  var bases = archivBases(), i = 0;
+  function tryNext() {
+    if (i >= bases.length) return Promise.reject(new Error("nicht gefunden"));
+    var url = bases[i++] + path + "?cb=" + Date.now();
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).catch(tryNext);
+  }
+  return tryNext();
+}
+function archivLaden(cb) {
+  if (ARCHIV) return cb();
+  if (ARCHIV_LADE) { setArchivStatus("Archiv wird geladen ..."); return; }
+  ARCHIV_LADE = true;
+  setArchivStatus("lade Archiv ...");
+  var prot = [], probs = [];
+  for (var k = 1; k <= 15; k++) {
+    (function (kk) {
+      probs.push(archivFetch("kampagne/protokolle/termin-" + (kk < 10 ? "0" + kk : kk) + ".md").then(function (t) {
+        var titel = (t.split("\n")[0] || "").replace(/^#\s*/, "");
+        var absaetze = t.split(/\n+/).map(function (p) { return p.replace(/\s+/g, " ").trim(); })
+          .filter(function (p) { return p.length > 3 && p.charAt(0) !== "#" && p.indexOf("- **") !== 0; });
+        prot.push({ sort: kk, titel: titel, text: t, absaetze: absaetze });
+      }).catch(function () {}));
+    })(k);
+  }
+  var kalP = archivFetch("kampagne/kalender.csv").then(function (t) { return { rows: archivParseCSV(t), raw: t }; }).catch(function () { return { rows: [], raw: "" }; });
+  var txP = archivFetch("kampagne/transaktionen.csv").then(function (t) { return { rows: archivParseCSV(t), raw: t }; }).catch(function () { return { rows: [], raw: "" }; });
+  Promise.all([Promise.all(probs), kalP, txP]).then(function (res) {
+    prot.sort(function (a, b) { return a.sort - b.sort; });
+    ARCHIV = {
+      protokolle: prot, kalender: res[1].rows, transaktionen: res[2].rows,
+      corpus: (prot.map(function (p) { return p.text; }).join(" ") + " " + res[1].raw + " " + res[2].raw).toLowerCase()
+    };
+    ARCHIV_LADE = false;
+    ARCHIV_STATUS = prot.length + " Protokolle \u00b7 " + res[1].rows.length + " Kalender-Eintr\u00e4ge \u00b7 " + res[2].rows.length + " Buchungen";
+    setArchivStatus(ARCHIV_STATUS);
+    cb();
+  });
+}
+function archivTerms(ql) {
+  return ql.toLowerCase().split(/[^a-z0-9äöüß]+/).filter(function (t) {
+    return t.length > 2 && ARCHIV_STOPP.indexOf(t) === -1;
+  });
+}
+function archivHl(text, terms) {
+  var s = esc(text);
+  terms.forEach(function (t) {
+    var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+    s = s.replace(re, "<mark style='background:#ffd166;color:#111;border-radius:3px;padding:0 2px'>$1</mark>");
+  });
+  return s;
+}
+function archivSnippet(text, terms) {
+  var l = text.toLowerCase(), pos = -1;
+  terms.forEach(function (t) { var p = l.indexOf(t); if (p !== -1 && (pos === -1 || p < pos)) pos = p; });
+  if (pos === -1) return text.slice(0, 240);
+  var start = Math.max(0, pos - 90);
+  return (start > 0 ? "\u2026 " : "") + text.slice(start, pos + 170) + (pos + 170 < text.length ? " \u2026" : "");
+}
+function archivAntwortWieOft(terms) {
+  var pt = terms.filter(function (t) { return ARCHIV.corpus.indexOf(t) !== -1; });
+  var fehlt = terms.filter(function (t) { return ARCHIV.corpus.indexOf(t) === -1; });
+  if (!pt.length) return "";
+  var treffer = [], proTermin = {};
+  ARCHIV.protokolle.forEach(function (p) {
+    p.absaetze.forEach(function (a) {
+      var al = a.toLowerCase();
+      if (pt.every(function (t) { return al.indexOf(t) !== -1; })) {
+        treffer.push({ label: p.titel, absatz: a });
+        proTermin[p.titel] = (proTermin[p.titel] || 0) + 1;
+      }
+    });
+  });
+  var kalRows = ARCHIV.kalender.filter(function (k) {
+    var hay = (k.id + " " + k.ort + " " + k.ereignis + " " + k.beschreibung).toLowerCase();
+    return pt.every(function (t) { return hay.indexOf(t) !== -1; });
+  });
+  var verteil = Object.keys(proTermin).map(function (t) { return t.replace(/:.*/, "") + " (" + proTermin[t] + "\u00d7)"; }).join(", ");
+  var html = "<div class='note' style='border-color:#22c58b;max-width:760px'><b style='color:#22c58b'>&#10024; Antwort:</b> <b style='color:#fff'>" + treffer.length + "</b> Erw\u00e4hnung" + (treffer.length === 1 ? "" : "en") + " in den Protokollen";
+  if (verteil) html += " \u2013 " + esc(verteil);
+  html += " und <b style='color:#fff'>" + kalRows.length + "</b> " + (kalRows.length === 1 ? "Kalender-Eintrag" : "Kalender-Eintr\u00e4ge") + ".";
+  html += "<br /><span style='color:#8ea0cc;font-size:12px'>gesucht nach: " + esc(pt.join(", "));
+  if (fehlt.length) html += " \u00b7 im Archiv nicht gefunden und daher nicht gez\u00e4hlt: " + esc(fehlt.join(", "));
+  html += "</span></div>";
+  return html;
+}
+function archivAntwortGeld(terms) {
+  var sum = {}, offen = {}, gesamt = 0, gesamtOffen = 0, ohneBetrag = [];
+  ARCHIV.transaktionen.forEach(function (t) {
+    var a = t.akteur || "?", b = parseFloat(t.betrag);
+    if (isNaN(b)) { ohneBetrag.push(t); return; }
+    sum[a] = (sum[a] || 0) + b; gesamt += b;
+    if ((t.status || "").indexOf("offen") !== -1) { offen[a] = (offen[a] || 0) + b; gesamtOffen += b; }
+  });
+  var personen = ["eladio", "nanette", "cameron", "crew", "schiff", "kimberly"];
+  var filter = personen.filter(function (p) { return terms.indexOf(p) !== -1; });
+  var keys = filter.length ? Object.keys(sum).filter(function (a) { return filter.indexOf(a.toLowerCase()) !== -1; }) : Object.keys(sum);
+  var fmt = function (n) { return (n > 0 ? "+" : "") + n.toLocaleString("de-DE"); };
+  var rows = keys.map(function (a) {
+    return "<tr><td>" + esc(a) + "</td><td style='text-align:right' class='" + (sum[a] >= 0 ? "pos" : "neg") + "'>" + fmt(sum[a]) + " Cr</td><td style='text-align:right;color:#ffd166'>" + (offen[a] ? fmt(offen[a]) + " Cr offen" : "\u2013") + "</td></tr>";
+  }).join("");
+  var html = "<div class='note' style='border-color:#ffd166;max-width:760px'><b style='color:#ffd166'>&#128176; Buchungs-\u00dcbersicht</b> (aus transaktionen.csv)";
+  if (rows) html += "<table style='margin-top:6px'><tr><th>Akteur</th><th style='text-align:right'>Summe</th><th style='text-align:right'>davon offen</th></tr>" + rows + "</table>";
+  else html += "<br /><span style='color:#93a3c8'>Keine Buchungen gefunden.</span>";
+  if (ohneBetrag.length) html += "<span style='color:#93a3c8;font-size:12px'>Hinweis: " + ohneBetrag.length + " Buchung" + (ohneBetrag.length === 1 ? "" : "en") + " ohne Betrag (z. B. " + esc(ohneBetrag[0].beschreibung || "?") + ") sind in den Summen nicht enthalten.</span>";
+  html += "</div>";
+  return html;
+}
+function archivVolltext(terms) {
+  var erg = [], anz = 0;
+  var protHtml = [];
+  ARCHIV.protokolle.forEach(function (p) {
+    var hits = p.absaetze.filter(function (a) {
+      var al = a.toLowerCase();
+      return terms.some(function (t) { return al.indexOf(t) !== -1; });
+    }).slice(0, 3);
+    if (hits.length) {
+      anz += hits.length;
+      protHtml.push("<div class='kcard' style='margin:8px 0'><h3 style='margin:0 0 6px 0'>" + archivHl(p.titel, terms) + "</h3>" +
+        hits.map(function (a) { return "<div class='kdesc' style='margin:4px 0;color:#c9d4ef'>" + archivHl(archivSnippet(a, terms), terms) + "</div>"; }).join("") + "</div>");
+    }
+  });
+  var kalRows = ARCHIV.kalender.filter(function (k) {
+    var hay = (k.id + " " + k.termin + " " + k.ort + " " + k.ereignis + " " + k.beschreibung).toLowerCase();
+    return terms.some(function (t) { return hay.indexOf(t) !== -1; });
+  }).slice(0, 12);
+  if (kalRows.length) {
+    erg.push("<h3 style='color:#ffd166;margin:14px 0 4px 0'>&#128467; Kalender (" + kalRows.length + ")</h3>" +
+      kalRows.map(function (k) {
+        return "<div class='kcard' style='margin:6px 0'><b style='color:#fff'>" + archivHl(k.id + " \u00b7 " + k.termin + " \u00b7 " + k.ereignis, terms) + "</b> <span style='color:#8ea0cc'>" + archivHl(k.ort || "", terms) + "</span><div class='kdesc' style='color:#c9d4ef'>" + archivHl(archivSnippet(k.beschreibung, terms), terms) + "</div></div>";
+      }).join(""));
+  }
+  var txRows = ARCHIV.transaktionen.filter(function (t) {
+    var hay = (t.id + " " + t.termin + " " + t.akteur + " " + t.kategorie + " " + t.beschreibung + " " + t.betrag).toLowerCase();
+    return terms.some(function (x) { return hay.indexOf(x) !== -1; });
+  }).slice(0, 12);
+  if (txRows.length) {
+    erg.push("<h3 style='color:#ffd166;margin:14px 0 4px 0'>&#128176; Buchungen (" + txRows.length + ")</h3>" +
+      txRows.map(function (t) {
+        var b = t.betrag === "" || t.betrag === undefined ? "offen" : (parseFloat(t.betrag) > 0 ? "+" : "") + parseFloat(t.betrag).toLocaleString("de-DE") + " Cr";
+        return "<div class='kcard' style='margin:6px 0'><b style='color:#fff'>" + archivHl(t.id + " \u00b7 " + t.termin + " \u00b7 " + (t.akteur || "?"), terms) + "</b> <span style='color:" + (t.betrag !== "" && parseFloat(t.betrag) < 0 ? "#ff8f98" : "#22c58b") + "'>" + b + "</span><div class='kdesc' style='color:#c9d4ef'>" + archivHl(t.kategorie + ": " + t.beschreibung, terms) + "</div></div>";
+      }).join(""));
+  }
+  if (protHtml.length) erg.unshift("<h3 style='color:#ffd166;margin:14px 0 4px 0'>&#128214; Protokolle</h3>" + protHtml.join(""));
+  if (!erg.length) return "<div class='note'>Keine Treffer im Archiv. Andere Schreibweise probieren (z. B. \u201eCesari\u201c statt \u201eCes\u00e4ri\u201c) oder allgemeiner suchen.</div>";
+  return erg.join("");
+}
+function archivSuchen() {
+  var q = (document.getElementById("archivQ").value || "").trim();
+  var ant = document.getElementById("archivAntwort"), erg = document.getElementById("archivResults");
+  ant.innerHTML = ""; erg.innerHTML = "";
+  if (!q) {
+    erg.innerHTML = "<div class='note'>Frage oder Begriff eingeben, z. B. \u201ewie oft haben wir Anders Cesari getroffen?\u201c, \u201eKimberly\u201c oder \u201ewie viele credits?\u201c.</div>";
+    return;
+  }
+  var ql = q.toLowerCase();
+  var terms = archivTerms(ql);
+  if (!terms.length) {
+    erg.innerHTML = "<div class='note'>Die Suche braucht mindestens ein Wort mit mehr als 2 Buchstaben.</div>";
+    return;
+  }
+  setArchivStatus("suche ...");
+  archivLaden(function () {
+    var fragen = [];
+    if (ql.indexOf("wie oft") !== -1) fragen.push(archivAntwortWieOft(terms));
+    if (/credit|geld|saldo|bezahl|lohn|rate|miete|kosten/.test(ql)) fragen.push(archivAntwortGeld(terms));
+    ant.innerHTML = fragen.join("");
+    erg.innerHTML = archivVolltext(terms);
+    setArchivStatus(ARCHIV_STATUS);
+  });
+}
+document.getElementById("archivBtn").onclick = archivSuchen;
+document.getElementById("archivQ").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); archivSuchen(); } };
+
 renderStory();
 renderKontakte();
 renderShip();
 renderHome();
 
 // ---------- Live-Sync (Spieler-Downloads aktualisieren sich vom SL-Server) ----------
-var EMBED_STAMP = "2026-12-05";
-document.getElementById("embedStamp").textContent = EMBED_STAMP;
 var DEFAULT_URL = "https://raw.githubusercontent.com/TravellingBand/Scouting/refs/heads/main/daten.json";
 var LS_URL = "highndry_dataUrl", LS_DATA = "highndry_data";
 var urlInput = document.getElementById("dataUrl");
