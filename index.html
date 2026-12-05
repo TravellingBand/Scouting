@@ -132,6 +132,7 @@
   #liveDot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #5b688f; vertical-align: middle; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 </head>
 <body>
 <div id="livebar"></div>
@@ -173,6 +174,7 @@
 
 <div class="tabs">
   <div class="tab active" id="tabHome" onclick="setMode('home')">&#127968; Heute an Bord</div>
+  <div class="tab" id="tabNotes" onclick="setMode('notes')">&#128221; Notizen</div>
   <div class="tab" id="tabFind" onclick="setMode('find')">&#128269; Handelsgut-Finder</div>
   <div class="tab" id="tabRoute" onclick="setMode('route')">&#8594; Routen-Analyse</div>
   <div class="tab" id="tabStory" onclick="setMode('story')">&#128214; Spielstory</div>
@@ -265,6 +267,22 @@
 </div>
 
 <!-- ===== SPIELSTORY ===== -->
+<div class="panel" id="pNotes">
+  <div class="box">
+    <h3>Session-Notizen einreichen</h3>
+    <div class="hint" style="margin-top:0">Nach jeder Session: hier einmal pro Spieler einreichen. Sobald alle drei eingereicht haben, wird der Kampagnen-Datenstand automatisch abgeglichen und diese Konsole aktualisiert sich (&nbsp;ca. 5 Min&nbsp;).</div>
+    <div class="row">
+      <div><label>Wer bist du? *</label><select id="noteWer"><option>Nanette</option><option>Cameron</option><option>Eladio</option></select></div>
+      <div><label>Welcher Termin? *</label><select id="noteTermin"></select></div>
+    </div>
+    <div><label>Deine Notizen *</label><textarea id="noteText" style="min-height:150px" placeholder="Was ist passiert? Wen getroffen? Wohin gereist? Was gekauft/ge&auml;ndert? Neue NPCs als &bdquo;Name: Beschreibung&ldquo;. Was ist noch offen?"></textarea></div>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:2"><label>...oder Notiz-Datei einf&uuml;gen (.txt, .md, .docx)</label><input type="file" id="noteFile" accept=".txt,.md,.docx" /></div>
+      <div><button onclick="submitNotizen()">&#10003; Einreichen</button></div>
+    </div>
+    <div class="hint" id="noteStatus">Mehrfach einreichen ist erlaubt &ndash; es z&auml;hlt der neueste Eintrag. Die Datei wird direkt im Browser ausgelesen, gesendet wird nur der Text an unser Formular. Klappt das Senden nicht: Formular <a style="color:#ffd166" href="https://docs.google.com/forms/d/e/1FAIpQLSeY1sAEH3xhsFk4MNa0ZLdAGYZjOesHRxMo8B2z-UfN3bWhYA/viewform" target="_blank" rel="noopener">direkt &ouml;ffnen</a>.</div>
+  </div>
+</div>
 <div class="panel" id="pStory">
   <div class="bar" style="align-items:center">
     <div><label>Abschnitt</label><select id="storyFilter">
@@ -1148,12 +1166,14 @@ function setMode(m) {
   document.getElementById("tabStory").className = "tab" + (m === "story" ? " active" : "");
   document.getElementById("tabKontakte").className = "tab" + (m === "kontakte" ? " active" : "");
   document.getElementById("tabShip").className = "tab" + (m === "ship" ? " active" : "");
+  document.getElementById("tabNotes").className = "tab" + (m === "notes" ? " active" : "");
   document.getElementById("pHome").className = "panel" + (m === "home" ? " active" : "");
   document.getElementById("pFind").className = "panel" + (m === "find" ? " active" : "");
   document.getElementById("pRoute").className = "panel" + (m === "route" ? " active" : "");
   document.getElementById("pStory").className = "panel" + (m === "story" ? " active" : "");
   document.getElementById("pKontakte").className = "panel" + (m === "kontakte" ? " active" : "");
   document.getElementById("pShip").className = "panel" + (m === "ship" ? " active" : "");
+  document.getElementById("pNotes").className = "panel" + (m === "notes" ? " active" : "");
   document.getElementById("legend").innerHTML =
     "<span class='dot' style='background:#22c58b'></span>Gewählte Route" +
     Object.keys(POLC).map(function (k) { return "<span class='dot' style='background:" + POLC[k] + "'></span>" + POLN[k]; }).join("") +
@@ -1376,6 +1396,61 @@ function connectLive() {
   })();
 }
 
+// ---------- Session-Notizen einreichen (direkt ans Google-Formular) ----------
+var NOTIZ_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeY1sAEH3xhsFk4MNa0ZLdAGYZjOesHRxMo8B2z-UfN3bWhYA/formResponse";
+var NOTIZ_IDS = { wer: "entry.693814806", termin: "entry.369599568", text: "entry.103958887" };
+var NOTIZ_TERMIN_OPTIONS = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"];
+function notizStatus(html) { document.getElementById("noteStatus").innerHTML = html; }
+function initNotesTab() {
+  var sel = document.getElementById("noteTermin");
+  var latest = 0;
+  STORY.forEach(function (s) { var n = parseInt(s.termin, 10); if (n > latest) latest = n; });
+  var want = String(latest ? latest + 1 : 5);
+  sel.innerHTML = NOTIZ_TERMIN_OPTIONS.map(function (t) { return "<option" + (t === want ? " selected" : "") + ">" + t + "</option>"; }).join("");
+  document.getElementById("noteFile").onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    var name = (f.name || "").toLowerCase();
+    if (/\.(txt|md)$/.test(name)) {
+      var r = new FileReader();
+      r.onload = function () { document.getElementById("noteText").value = String(r.result).trim(); notizStatus("<span class='ok'>Datei \u00FCbernommen: " + esc(f.name) + "</span>"); };
+      r.readAsText(f);
+    } else if (/\.docx$/.test(name)) {
+      if (typeof mammoth === "undefined") { notizStatus("<span class='warn'>DOCX-Wandler nicht geladen (Internet?) &ndash; bitte Text aus Word einf\u00FCgen.</span>"); return; }
+      var r2 = new FileReader();
+      r2.onload = function (e) {
+        mammoth.extractRawText({ arrayBuffer: e.target.result }).then(function (res) {
+          document.getElementById("noteText").value = (res.value || "").trim();
+          notizStatus("<span class='ok'>Datei \u00FCbernommen: " + esc(f.name) + "</span>");
+        }).catch(function (err) { notizStatus("<span class='warn'>Datei konnte nicht gelesen werden: " + esc(String(err)) + "</span>"); });
+      };
+      r2.readAsArrayBuffer(f);
+    } else { notizStatus("<span class='warn'>Bitte eine .txt-, .md- oder .docx-Datei w\u00E4hlen.</span>"); }
+  };
+}
+function submitNotizen() {
+  var wer = document.getElementById("noteWer").value;
+  var termin = document.getElementById("noteTermin").value;
+  var text = (document.getElementById("noteText").value || "").trim();
+  if (!wer || !termin) { notizStatus("<span class='warn'>Bitte Namen und Termin w\u00E4hlen.</span>"); return; }
+  if (!text) { notizStatus("<span class='warn'>Bitte Notizen eintragen (tippen oder Datei w\u00E4hlen).</span>"); return; }
+  var qs = NOTIZ_IDS.wer + "=" + encodeURIComponent(wer) + "&" +
+    NOTIZ_IDS.termin + "=" + encodeURIComponent(termin) + "&" +
+    NOTIZ_IDS.text + "=" + encodeURIComponent(text);
+  notizStatus("Sende &hellip;");
+  function ok() {
+    document.getElementById("noteText").value = "";
+    notizStatus("<span class='ok'>&#10003; Eingereicht &ndash; danke! Sobald alle drei Spieler eingereicht haben, wird automatisch abgeglichen.</span>");
+  }
+  function fallback() {
+    window.open(NOTIZ_FORM.replace("formResponse", "viewform") + "?" + qs, "_blank");
+    notizStatus("<span class='warn'>Direkt-Senden blockiert &ndash; das Formular wurde in einem neuen Tab mit deinen Daten ge\u00F6ffnet: dort nur noch auf \u201ESenden\u201C klicken.</span>");
+  }
+  try {
+    fetch(NOTIZ_FORM, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: qs })
+      .then(ok, fallback);
+  } catch (e) { fallback(); }
+}
+
 renderStory();
 renderKontakte();
 renderShip();
@@ -1465,6 +1540,7 @@ updateShipBadge();
 setMode("home");
 typeBoot();
 connectLive();
+initNotesTab();
 </script>
 </body>
 </html>
