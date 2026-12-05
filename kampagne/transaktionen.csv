@@ -1,0 +1,10 @@
+id,termin,spieltag,akteur,kategorie,betrag,beschreibung,quelle,status
+T1-01,Termin 1,,Eladio,Anzahlung Suchauftrag,1000,Cesari zahlt 1000 Cr pro Person für die Suche nach der HighnDry,Erster Termin.docx,belegt
+T1-02,Termin 1,,Nanette,Anzahlung Suchauftrag,1000,Cesari zahlt 1000 Cr pro Person für die Suche nach der HighnDry,Erster Termin.docx,belegt
+T1-03,Termin 1,,Cameron,Anzahlung Suchauftrag,1000,Cesari zahlt 1000 Cr pro Person für die Suche nach der HighnDry,Erster Termin.docx,belegt
+T1-04,Termin 1,,Schiff,Ratenkauf-Vereinbarung,,Ratenkauf HighnDry über den Scout-Service: 40000 Cr/Monat statt üblicher 143000 Cr; Software-Lizenz für 1 Monat inklusive; Vorkaufsrecht Scout-Service,Erster Termin.docx,offen
+T2-01,Termin 2,,Crew,Ausrüstung,,Bergausrüstung für den Mount-Salibari-Aufstieg gekauft (Betrag nicht protokolliert),Zweiter Termin.docx,offen
+T2-02,Termin 2,,Crew,Transport,,Zugfahrt Smalltown nach Central Lake (Betrag nicht protokolliert),Zweiter Termin.docx,offen
+T3-01,Termin 3,,Crew,Belohnung,6000,Belohnung von Minister Allen Greener für den Vulkan-Einsatz (zuerst verhandelt: 3000 Cr),Dritter Termin.docx,belegt
+T4-01,Termin 4,,Schiff,Ratenzahlung,-40000,Monatsrate Scout-Service fällig (Vereinbarung aus Termin 1); Zahlung noch offen,daten.json v5,offen
+T4-02,Termin 4,,Crew,Auftragslohn,100000,Zugesagte Bezahlung für die Mithril-Lieferung (Kleidung und Computerkomponenten); Auszahlung noch offen,Vierter Termin.docx,offen

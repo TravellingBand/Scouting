@@ -1,0 +1,17 @@
+# Termin 3: Walston, Vulkan, Varga und Heldentum
+
+- **Status:** abgeschlossen
+- **Orte:** Walston (1131): Mount Salibari, Barwin, Central Lake
+- **Quellen:** Dritter Termin.docx (Spieler-Protokoll), daten.json v5
+
+## Zusammenfassung
+
+Fünf seismische Detonatoren scharf gemacht, Vulkan-Ausbruch: Lavafluss mit dem Turret verlangsamt, Barwin komplett evakuiert, eine Varga-Familie per Seilwinde gerettet. Eladio lag zweimal bewusstlos (Schädel, Endurance 5 auf 0). In Central Lake als Helden gefeiert, 6000 Cr Belohnung von Minister Allen Greener. Neuer Auftrag des Scout-Service: Versorgungsflug nach Mithril.
+
+## Spieler-Protokoll (Eladio, wörtlich)
+
+Wir sind am Raumschiff im Vulkan, eine Sprengladung wurde schon platziert. Ich scanne die Umgebung auf Lebewesen, es sind sehr viele im Wasser. Wir laden die Sprengladungen aufs Floß und nehmen Kimberly mit. Wir fahren zum Ufer (wir haben noch 4 von 5 Ladungen). Wir platzieren die erste Ladung, die zweite, die dritte und die vierte. Es bebt der Vulkan und wir nehmen schwefeligen Geruch wahr. Wir gehen zurück zum Floß und starten Richtung Insel. Es passieren zwei Dinge: 1) Das Wasser beginnt zu dampfen und 2) der Wasserspiegel sinkt. Wir machen eine Räuberleiter und Cameron klettert rauf und zieht uns per Seil hoch. Der See ist abgeflossen und wir sehen durch die Risse am Boden glühende Gesteinsmassen. Wir sprinten zum Schiff (HighnDry) und fliegen los mit Cameron als unserem Piloten. Wir fliegen in den Suborbit und zünden die Detonatoren. Jedoch zünden 2 nicht. Wir probieren, sie über Reichweite neu zu kalibrieren, jedoch scheitern wir. Wir fliegen in die Nähe, dabei hau ich mir den Schädel an und verliere Endurance (5 auf 0) und bin somit bewusstlos. Nanette schafft es, beide Ladungen zu konfigurieren. Wir fliegen wieder in den Suborbit und Nanette holt mich aus der Bewusstlosigkeit. Mein Versuch scheitert und Nanette scheitert auch, die Fernaktivierung funktioniert nicht, wir müssen es händisch machen. Nanette stellt alle 5 Ladungen scharf und wir fliegen wieder in den Suborbit und zünden. Unsere Sensoren generieren ein 3D-Bild des Vulkans und analysieren es. Wir bekommen einen Funkspruch von Allen Greener und schicken ihm die Daten. Greener meint, dass der Vulkan gerade am Ausbrechen sei. Barwin (Siedlung) ist in Gefahr, wir probieren das Dorf zu evakuieren. Ich schieße mit dem Turret eine Schneise, um den Lavafluss zu verlangsamen. Wir evakuieren die gesamte Bevölkerung von Barwin und bringen sie nach Central Lake. Auf dem Weg dorthin ereilt uns ein Notsignal. Wir retten die Varga-Familie, welche das Notsignal geschickt hat, mit einer Seilwinde. Eine riesige Explosion des Vulkans schleudert uns mehrere Kilometer nach oben. Ich werde auf dem Weg Richtung Maschinenraum gegen Wände geschleudert und werde bewusstlos. Nanette bringt die Systeme wieder online. Cameron rettet das torkelnde Schiff und bringt uns wieder nach oben. Wir fliegen nach Central Lake und werden als Helden begrüßt. Wir bekommen von Allen Greener 6000 Credits anstatt der zuerst verhandelten 3000. Ich werde auf die Krankenstation gebracht und behandelt. Cameron und Nanette werden auf einer Gala im Regierungspalast gefeiert. Wir wollen von Walston nach 567-908 und danach nach Flamarion fliegen.
+
+Der Chef des Scout-Service hätte einen neuen Auftrag für uns. In den Sword Worlds gibt es den Planeten Mithril, der einen Versorgungsflug braucht.
+
+Skilllevel erhöhen: Alle bisherigen Skilllevel + das Skilllevel des Skills, den man lvln will.
