@@ -125,8 +125,16 @@
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 12px; vertical-align: -1px; }
   .dot:first-child { margin-left: 0; }
 </style>
+<style>
+  /* LIVE-Highlights vom SL (Echtzeit-Bruecke) */
+  #livebar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-90px); max-width: 92%; width: 560px; background: #101830; border: 1px solid #ffd166; color: #e5e7eb; border-radius: 10px; padding: 10px 16px; font-size: 14px; z-index: 99; transition: transform .35s; box-shadow: 0 4px 24px rgba(0,0,0,.5); text-align: center; }
+  #livebar.show { transform: translateX(-50%) translateY(0); }
+  #liveDot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #5b688f; vertical-align: middle; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 </head>
 <body>
+<div id="livebar"></div>
 <h1>&#128741; Händler-Konsole – HighnDry</h1>
 <div class="sub">Handelsgut-Finder (billig einkaufen / teuer verkaufen) &amp; Routen-Analyse mit Karte · 90 Welten · an Mongoose angelehntes Hausmodell · SL kann Preise überschreiben</div>
 
@@ -154,6 +162,7 @@
 
 <div id="topbar">
   <div id="sternzeit">&#128197; …</div>
+  <div id="livestatus" title="Echtzeit-Verbindung zum SL (Live-Highlights)"><span id="liveDot"></span></div>
   <div id="gsearchWrap">
     <input id="gsearch" type="text" placeholder="&#128269;  Suchen: Welten, Personen, Story, Güter, Schiff …" autocomplete="off" />
     <div id="gsearchResults" style="display:none"></div>
@@ -1307,6 +1316,66 @@ function renderShip() {
       return "<div class='storyItem log' style='animation-delay:" + (ix * 90) + "ms'><div class='thead'><span class='termin'>" + esc(l.datum) + "</span></div><div class='txt'>" + esc(l.ereignis) + "</div></div>";
     }).join("") || "<div class='note'>Noch keine Eintr\u00e4ge.</div>";
 }
+// ---------- LIVE-Highlights vom SL (Echtzeit-Bruecke via MQTT, optional) ----------
+var LIVE_TOPIC = "traveller/scouting/live-hnd-4x79k";
+var LIVE_BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+var liveClient = null;
+function liveDot(on) {
+  var d = document.getElementById("liveDot");
+  if (!d) return;
+  d.style.background = on ? "#22c58b" : "#5b688f";
+  d.title = on ? "Echtzeit-Verbindung zum SL aktiv" : "Echtzeit offline \u2013 Konsole funktioniert normal";
+}
+function hideLive() { document.getElementById("livebar").classList.remove("show"); }
+function liveBanner(html) {
+  var b = document.getElementById("livebar");
+  b.innerHTML = html + " <span class='chip' onclick='hideLive()'>&times;</span>";
+  b.classList.add("show");
+  clearTimeout(window.__liveTo);
+  window.__liveTo = setTimeout(hideLive, 15000);
+}
+function resolveLiveWorlds(q) {
+  var s = (q || "").trim().toLowerCase();
+  if (!s) return [];
+  if (/^\d{4}$/.test(s)) return WORLDS.filter(function (w) { return w.h === s; });
+  return WORLDS.filter(function (w) { return w.n.toLowerCase().indexOf(s) !== -1; });
+}
+function handleLive(m) {
+  if (!m || !m.t) return;
+  if (m.t === "fokus") {
+    var hits = (m.hexes && m.hexes.length) ? WORLDS.filter(function (w) { return m.hexes.indexOf(w.h) !== -1; }) : resolveLiveWorlds(m.q);
+    if (hits.length) {
+      var label = m.label || hits.map(function (w) { return w.n; }).slice(0, 6).join(", ");
+      setFocus(label + " \u00b7 LIVE vom SL", hits.map(function (w) { return w.h; }));
+      document.getElementById("mapwrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      liveBanner("\uD83D\uDD34 <b>LIVE:</b> Fokus auf <b>" + esc(label) + "</b>");
+    } else {
+      liveBanner("\uD83D\uDD34 <b>LIVE vom SL:</b> keine Welt zu \u201E" + esc(m.q || "?") + "\u201C gefunden");
+    }
+  } else if (m.t === "info") {
+    liveBanner("\uD83D\uDD34 <b>LIVE vom SL:</b> " + esc(m.text || ""));
+  } else if (m.t === "clear") {
+    clearFocus(); hideLive();
+  }
+}
+function connectLive() {
+  if (typeof mqtt === "undefined") { liveDot(false); return; }
+  var i = 0;
+  (function tryNext() {
+    if (i >= LIVE_BROKERS.length) { liveDot(false); return; }
+    var url = LIVE_BROKERS[i++];
+    var done = false;
+    function next() { if (done) return; done = true; tryNext(); }
+    try {
+      var c = mqtt.connect(url, { clientId: "hnd_" + Math.random().toString(16).slice(2, 9), reconnectPeriod: 0, connectTimeout: 6000 });
+      c.on("connect", function () { liveClient = c; c.subscribe(LIVE_TOPIC); liveDot(true); });
+      c.on("message", function (tp, pl) { try { handleLive(JSON.parse(pl.toString())); } catch (e) {} });
+      c.on("error", function () { try { c.end(true); } catch (e) {} });
+      c.on("close", function () { if (liveClient === c) { liveClient = null; liveDot(false); } next(); });
+    } catch (e) { next(); }
+  })();
+}
+
 renderStory();
 renderKontakte();
 renderShip();
@@ -1395,6 +1464,7 @@ buildSearch();
 updateShipBadge();
 setMode("home");
 typeBoot();
+connectLive();
 </script>
 </body>
 </html>
