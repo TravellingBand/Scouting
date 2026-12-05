@@ -1,0 +1,12 @@
+# Scouting
+
+Spielstand-Konsole der Traveller-Kampagne (Spinward Marches Südwest).
+
+**Spielersicht:** https://travellingband.github.io/Scouting/
+
+- `daten.json` – Kampagnendaten (Charaktere, Schiff, Logbuch, Spielzeit). Aktuelle Version siehe Feld `version` / `updatedAt`.
+- `index.html` – Die Konsole, die die Daten lädt und anzeigt. Aktualisiert sich automatisch (ca. alle 5 Minuten).
+- `roll20-bots/` – API-Skripte für Roll20 (Händler-, Weltdaten- und High 'n' Dry Bot).
+- Portraits (`portrait-*.jpg`) – Charakterbilder, werden von der Konsole automatisch mitgeladen.
+
+Änderungen an `daten.json` (z. B. Credits, Spielzeit) können direkt im Browser über den Stift-Button vorgenommen werden.
