@@ -1,0 +1,1854 @@
+{
+ "updatedAt": "2026-12-04",
+ "worlds": [
+  {
+   "n": "Asteltine",
+   "h": "0931",
+   "pol": "d268",
+   "uwp": "B7A7402-A",
+   "port": "B",
+   "tl": 10,
+   "law": 2,
+   "pop": 4,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Avastan",
+   "h": "1037",
+   "pol": "d268",
+   "uwp": "C433520-A",
+   "port": "C",
+   "tl": 10,
+   "law": 0,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po"
+   ]
+  },
+  {
+   "n": "Binges",
+   "h": "1635",
+   "pol": "d268",
+   "uwp": "A500231-A",
+   "port": "A",
+   "tl": 10,
+   "law": 1,
+   "pop": 2,
+   "codes": [
+    "Va"
+   ]
+  },
+  {
+   "n": "Bowman",
+   "h": "1132",
+   "base": "S",
+   "pol": "d268",
+   "uwp": "D000300-9",
+   "port": "D",
+   "tl": 9,
+   "law": 0,
+   "pop": 3,
+   "codes": [
+    "Va"
+   ]
+  },
+  {
+   "n": "Collace",
+   "h": "1237",
+   "base": "S",
+   "pol": "d268",
+   "uwp": "B628943-D",
+   "port": "B",
+   "tl": 13,
+   "law": 3,
+   "pop": 9,
+   "codes": [
+    "In"
+   ]
+  },
+  {
+   "n": "Datrillian",
+   "h": "1331",
+   "pol": "d268",
+   "uwp": "E427633-8",
+   "port": "E",
+   "tl": 8,
+   "law": 3,
+   "pop": 6,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Dawnworld",
+   "h": "1531",
+   "pol": "d268",
+   "uwp": "E885000-0",
+   "port": "E",
+   "tl": 0,
+   "law": 0,
+   "pop": 0,
+   "codes": []
+  },
+  {
+   "n": "Elixabeth",
+   "h": "1532",
+   "base": "N",
+   "pol": "d268",
+   "uwp": "B426467-8",
+   "port": "B",
+   "tl": 8,
+   "law": 7,
+   "pop": 4,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Faldor",
+   "h": "1131",
+   "pol": "d268",
+   "uwp": "E5936A7-5",
+   "port": "E",
+   "tl": 5,
+   "law": 7,
+   "pop": 6,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Flexos",
+   "h": "1233",
+   "pol": "d268",
+   "uwp": "E5A1422-8",
+   "port": "E",
+   "tl": 8,
+   "law": 2,
+   "pop": 4,
+   "codes": [
+    "Ni",
+    "De"
+   ]
+  },
+  {
+   "n": "Forine",
+   "h": "1533",
+   "pol": "d268",
+   "uwp": "D3129B8-A",
+   "port": "D",
+   "tl": 10,
+   "law": 8,
+   "pop": 9,
+   "codes": [
+    "In",
+    "Va"
+   ]
+  },
+  {
+   "n": "Inchin",
+   "h": "0938",
+   "pol": "d268",
+   "uwp": "D42035A-A",
+   "port": "D",
+   "tl": 10,
+   "law": 10,
+   "pop": 3,
+   "codes": [
+    "Po"
+   ]
+  },
+  {
+   "n": "Judice",
+   "h": "1337",
+   "pol": "d268",
+   "uwp": "E9B2000-0",
+   "port": "E",
+   "tl": 0,
+   "law": 0,
+   "pop": 0,
+   "codes": [
+    "De"
+   ]
+  },
+  {
+   "n": "Mertactor",
+   "h": "1537",
+   "base": "S",
+   "pol": "d268",
+   "uwp": "B562732-B",
+   "port": "B",
+   "tl": 11,
+   "law": 2,
+   "pop": 7,
+   "codes": [
+    "De"
+   ]
+  },
+  {
+   "n": "Milagro",
+   "h": "1632",
+   "pol": "d268",
+   "uwp": "E31178A-7",
+   "port": "E",
+   "tl": 7,
+   "law": 10,
+   "pop": 7,
+   "codes": [
+    "Va"
+   ]
+  },
+  {
+   "n": "Motmos",
+   "h": "1340",
+   "pol": "d268",
+   "uwp": "B68468B-5",
+   "port": "B",
+   "tl": 5,
+   "law": 11,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Noctocol",
+   "h": "1433",
+   "pol": "d268",
+   "uwp": "E7A5747-8",
+   "port": "E",
+   "tl": 8,
+   "law": 7,
+   "pop": 7,
+   "codes": []
+  },
+  {
+   "n": "Pagaton",
+   "h": "1634",
+   "pol": "d268",
+   "uwp": "C769873-4",
+   "port": "C",
+   "tl": 4,
+   "law": 3,
+   "pop": 8,
+   "codes": []
+  },
+  {
+   "n": "Pavabid",
+   "h": "1238",
+   "pol": "d268",
+   "uwp": "C6678D8-6",
+   "port": "C",
+   "tl": 6,
+   "law": 8,
+   "pop": 8,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Singer",
+   "h": "0940",
+   "pol": "d268",
+   "uwp": "D553774-6",
+   "port": "D",
+   "tl": 6,
+   "law": 4,
+   "pop": 7,
+   "codes": [
+    "Po"
+   ]
+  },
+  {
+   "n": "Squallia",
+   "h": "1133",
+   "pol": "d268",
+   "uwp": "C438679-9",
+   "port": "C",
+   "tl": 9,
+   "law": 9,
+   "pop": 6,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Talchek",
+   "h": "1631",
+   "pol": "d268",
+   "uwp": "C7B1442-8",
+   "port": "C",
+   "tl": 8,
+   "law": 2,
+   "pop": 4,
+   "codes": [
+    "Ni",
+    "De"
+   ]
+  },
+  {
+   "n": "Talos",
+   "h": "1436",
+   "pol": "d268",
+   "uwp": "E433532-9",
+   "port": "E",
+   "tl": 9,
+   "law": 2,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po"
+   ]
+  },
+  {
+   "n": "Tarkine",
+   "h": "1434",
+   "base": "S",
+   "pol": "d268",
+   "uwp": "C566662-7",
+   "port": "C",
+   "tl": 7,
+   "law": 2,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Tarsus",
+   "h": "1138",
+   "pol": "d268",
+   "uwp": "B584620-A",
+   "port": "B",
+   "tl": 10,
+   "law": 0,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Trexalon",
+   "h": "1339",
+   "pol": "d268",
+   "uwp": "B561851-C",
+   "port": "B",
+   "tl": 12,
+   "law": 1,
+   "pop": 8,
+   "codes": [
+    "De"
+   ]
+  },
+  {
+   "n": "Walston",
+   "h": "1232",
+   "base": "S",
+   "pol": "d268",
+   "uwp": "C544338-8",
+   "port": "C",
+   "tl": 8,
+   "law": 8,
+   "pop": 3,
+   "codes": []
+  },
+  {
+   "n": "Bularia",
+   "h": "0430",
+   "pol": "dar",
+   "uwp": "C774622-5",
+   "port": "C",
+   "tl": 5,
+   "law": 2,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Condaria",
+   "h": "0528",
+   "pol": "dar",
+   "uwp": "E54779B-5",
+   "port": "E",
+   "tl": 5,
+   "law": 11,
+   "pop": 7,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Darrian",
+   "h": "0627",
+   "pol": "dar",
+   "uwp": "A463955-G",
+   "port": "A",
+   "tl": 16,
+   "law": 5,
+   "pop": 9,
+   "codes": []
+  },
+  {
+   "n": "Debarre",
+   "h": "0830",
+   "pol": "dar",
+   "uwp": "B854123-9",
+   "port": "B",
+   "tl": 9,
+   "law": 3,
+   "pop": 1,
+   "codes": []
+  },
+  {
+   "n": "Dorannia",
+   "h": "0530",
+   "pol": "dar",
+   "uwp": "E42158A-8",
+   "port": "E",
+   "tl": 8,
+   "law": 10,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po"
+   ]
+  },
+  {
+   "n": "Garoo",
+   "h": "0130",
+   "pol": "dar",
+   "uwp": "A2008CB-A",
+   "port": "A",
+   "tl": 10,
+   "law": 11,
+   "pop": 8,
+   "codes": [
+    "Va"
+   ]
+  },
+  {
+   "n": "Mire",
+   "h": "0527",
+   "pol": "dar",
+   "uwp": "A665A95-C",
+   "port": "A",
+   "tl": 12,
+   "law": 5,
+   "pop": 10,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Nosea",
+   "h": "0724",
+   "pol": "dar",
+   "uwp": "B4326BB-C",
+   "port": "B",
+   "tl": 12,
+   "law": 11,
+   "pop": 6,
+   "codes": [
+    "Ni",
+    "Po",
+    "De"
+   ]
+  },
+  {
+   "n": "Spume",
+   "h": "0727",
+   "base": "M",
+   "pol": "dar",
+   "uwp": "C540200-A",
+   "port": "C",
+   "tl": 10,
+   "law": 0,
+   "pop": 2,
+   "codes": [
+    "Po",
+    "De"
+   ]
+  },
+  {
+   "n": "Torment",
+   "h": "0721",
+   "base": "R",
+   "pol": "dar",
+   "uwp": "X433268-6",
+   "port": "E",
+   "tl": 6,
+   "law": 8,
+   "pop": 2,
+   "codes": [
+    "Po"
+   ]
+  },
+  {
+   "n": "Andor",
+   "h": "0236",
+   "base": "R",
+   "pol": "imp",
+   "uwp": "C695735-9",
+   "port": "C",
+   "tl": 9,
+   "law": 5,
+   "pop": 7,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Anselhome",
+   "h": "0820",
+   "pol": "imp",
+   "uwp": "C310588-8",
+   "port": "C",
+   "tl": 8,
+   "law": 8,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Va"
+   ]
+  },
+  {
+   "n": "Candory",
+   "h": "0336",
+   "base": "R",
+   "pol": "imp",
+   "uwp": "C593634-8",
+   "port": "C",
+   "tl": 8,
+   "law": 4,
+   "pop": 6,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Denotam",
+   "h": "1413",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "B739573-A",
+   "port": "B",
+   "tl": 10,
+   "law": 3,
+   "pop": 5,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Emape",
+   "h": "0133",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "B564500-B",
+   "port": "B",
+   "tl": 11,
+   "law": 0,
+   "pop": 5,
+   "codes": [
+    "Ag",
+    "Ni"
+   ]
+  },
+  {
+   "n": "Frenzie",
+   "h": "1116",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "A200436-A",
+   "port": "A",
+   "tl": 10,
+   "law": 6,
+   "pop": 4,
+   "codes": [
+    "Ni",
+    "Va"
+   ]
+  },
+  {
+   "n": "Froin",
+   "h": "0539",
+   "pol": "imp",
+   "uwp": "C535225-9",
+   "port": "C",
+   "tl": 9,
+   "law": 5,
+   "pop": 2,
+   "codes": []
+  },
+  {
+   "n": "Gothe",
+   "h": "0332",
+   "pol": "imp",
+   "uwp": "E42159B-7",
+   "port": "E",
+   "tl": 7,
+   "law": 11,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po"
+   ]
+  },
+  {
+   "n": "Iderati",
+   "h": "0732",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "A887798-C",
+   "port": "A",
+   "tl": 12,
+   "law": 8,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Jone",
+   "h": "0433",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "B792785-9",
+   "port": "B",
+   "tl": 9,
+   "law": 5,
+   "pop": 7,
+   "codes": [
+    "De"
+   ]
+  },
+  {
+   "n": "Karin",
+   "h": "0534",
+   "base": "NS",
+   "pol": "imp",
+   "uwp": "A767768-C",
+   "port": "A",
+   "tl": 12,
+   "law": 8,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Lakou",
+   "h": "0638",
+   "base": "A",
+   "pol": "imp",
+   "uwp": "E779454-7",
+   "port": "E",
+   "tl": 7,
+   "law": 4,
+   "pop": 4,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Lunion",
+   "h": "2124",
+   "base": "NS",
+   "pol": "imp",
+   "uwp": "A995984-D",
+   "port": "A",
+   "tl": 13,
+   "law": 4,
+   "pop": 9,
+   "codes": [
+    "Ag",
+    "In"
+   ]
+  },
+  {
+   "n": "Mewey",
+   "h": "0838",
+   "pol": "imp",
+   "uwp": "D786799-5",
+   "port": "D",
+   "tl": 5,
+   "law": 9,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Mille Falcs",
+   "h": "1637",
+   "pol": "imp",
+   "uwp": "B9A2469-C",
+   "port": "B",
+   "tl": 12,
+   "law": 9,
+   "pop": 4,
+   "codes": [
+    "Ni",
+    "De"
+   ]
+  },
+  {
+   "n": "Mirriam",
+   "h": "0333",
+   "pol": "imp",
+   "uwp": "B9998A6-A",
+   "port": "B",
+   "tl": 10,
+   "law": 6,
+   "pop": 8,
+   "codes": []
+  },
+  {
+   "n": "Ochecate",
+   "h": "0837",
+   "pol": "imp",
+   "uwp": "E747569-7",
+   "port": "E",
+   "tl": 7,
+   "law": 9,
+   "pop": 5,
+   "codes": [
+    "Ag",
+    "Ni"
+   ]
+  },
+  {
+   "n": "Penelope",
+   "h": "0533",
+   "pol": "imp",
+   "uwp": "C560642-4",
+   "port": "C",
+   "tl": 4,
+   "law": 2,
+   "pop": 6,
+   "codes": [
+    "Ni",
+    "De"
+   ]
+  },
+  {
+   "n": "Quhaiathat",
+   "h": "0637",
+   "pol": "imp",
+   "uwp": "C31479B-9",
+   "port": "C",
+   "tl": 9,
+   "law": 11,
+   "pop": 7,
+   "codes": [
+    "Va"
+   ]
+  },
+  {
+   "n": "Ralhe",
+   "h": "0731",
+   "pol": "imp",
+   "uwp": "E424574-8",
+   "port": "E",
+   "tl": 8,
+   "law": 4,
+   "pop": 5,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Raweh",
+   "h": "0139",
+   "pol": "imp",
+   "uwp": "B430300-B",
+   "port": "B",
+   "tl": 11,
+   "law": 0,
+   "pop": 3,
+   "codes": [
+    "Po",
+    "De"
+   ]
+  },
+  {
+   "n": "Saxe",
+   "h": "0231",
+   "pol": "imp",
+   "uwp": "EAA5543-8",
+   "port": "E",
+   "tl": 8,
+   "law": 3,
+   "pop": 5,
+   "codes": [
+    "Ni"
+   ]
+  },
+  {
+   "n": "Strouden",
+   "h": "2327",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "A745988-D",
+   "port": "A",
+   "tl": 13,
+   "law": 8,
+   "pop": 9,
+   "codes": [
+    "Ag",
+    "In"
+   ]
+  },
+  {
+   "n": "Tondoul",
+   "h": "0739",
+   "pol": "imp",
+   "uwp": "E5136A7-7",
+   "port": "E",
+   "tl": 7,
+   "law": 7,
+   "pop": 6,
+   "codes": [
+    "Ni",
+    "Va"
+   ]
+  },
+  {
+   "n": "Ucella",
+   "h": "0532",
+   "pol": "imp",
+   "uwp": "D574654-7",
+   "port": "D",
+   "tl": 7,
+   "law": 4,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Wonderay",
+   "h": "0340",
+   "pol": "imp",
+   "uwp": "E88A47A-4",
+   "port": "E",
+   "tl": 4,
+   "law": 10,
+   "pop": 4,
+   "codes": [
+    "Ni",
+    "Wa"
+   ]
+  },
+  {
+   "n": "Wonstar",
+   "h": "0538",
+   "base": "N",
+   "pol": "imp",
+   "uwp": "B555741-7",
+   "port": "B",
+   "tl": 7,
+   "law": 1,
+   "pop": 7,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "567-908",
+   "h": "1230",
+   "pol": "kamp",
+   "uwp": "E864000-0 (Hausregel)",
+   "port": "E",
+   "tl": 0,
+   "law": 0,
+   "pop": 0,
+   "codes": []
+  },
+  {
+   "n": "Anduril",
+   "h": "1026",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B985855-B",
+   "port": "B",
+   "tl": 11,
+   "law": 5,
+   "pop": 8,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Beater",
+   "h": "1424",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B685686-A",
+   "port": "B",
+   "tl": 10,
+   "law": 6,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Biter",
+   "h": "1526",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B354623-A",
+   "port": "B",
+   "tl": 10,
+   "law": 3,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni"
+   ]
+  },
+  {
+   "n": "Caladbolg",
+   "h": "1329",
+   "base": "S",
+   "pol": "sw",
+   "uwp": "B565776-A",
+   "port": "B",
+   "tl": 10,
+   "law": 6,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Caliburn",
+   "h": "1430",
+   "pol": "sw",
+   "uwp": "E000514-A",
+   "port": "E",
+   "tl": 10,
+   "law": 4,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Va"
+   ]
+  },
+  {
+   "n": "Colada",
+   "h": "1022",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B564685-B",
+   "port": "B",
+   "tl": 11,
+   "law": 5,
+   "pop": 6,
+   "codes": [
+    "Ag",
+    "Ni",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Durendal",
+   "h": "1523",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B687734-B",
+   "port": "B",
+   "tl": 11,
+   "law": 4,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Dyrnwyn",
+   "h": "1522",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B958812-A",
+   "port": "B",
+   "tl": 10,
+   "law": 2,
+   "pop": 8,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Enos",
+   "h": "1130",
+   "pol": "sw",
+   "uwp": "E35059B-4",
+   "port": "E",
+   "tl": 4,
+   "law": 11,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po",
+    "De"
+   ]
+  },
+  {
+   "n": "Excalibur",
+   "h": "1225",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B424755-A",
+   "port": "B",
+   "tl": 10,
+   "law": 5,
+   "pop": 7,
+   "codes": []
+  },
+  {
+   "n": "Flamarion",
+   "h": "0930",
+   "base": "NW",
+   "pol": "sw",
+   "uwp": "A623514-B",
+   "port": "A",
+   "tl": 11,
+   "law": 4,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po"
+   ]
+  },
+  {
+   "n": "Gram",
+   "h": "1223",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "A895957-C",
+   "port": "A",
+   "tl": 12,
+   "law": 7,
+   "pop": 9,
+   "codes": [
+    "Ag",
+    "In"
+   ]
+  },
+  {
+   "n": "Gungnir",
+   "h": "1221",
+   "base": "M",
+   "pol": "sw",
+   "uwp": "B544779-8",
+   "port": "B",
+   "tl": 8,
+   "law": 9,
+   "pop": 7,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Hofud",
+   "h": "1524",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B666853-A",
+   "port": "B",
+   "tl": 10,
+   "law": 3,
+   "pop": 8,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Hrunting",
+   "h": "0921",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B563747-9",
+   "port": "B",
+   "tl": 9,
+   "law": 7,
+   "pop": 7,
+   "codes": []
+  },
+  {
+   "n": "Joyeuse",
+   "h": "1123",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B564778-A",
+   "port": "B",
+   "tl": 10,
+   "law": 8,
+   "pop": 7,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Mithril",
+   "h": "1628",
+   "base": "S",
+   "pol": "sw",
+   "uwp": "E568000-0",
+   "port": "E",
+   "tl": 0,
+   "law": 0,
+   "pop": 0,
+   "codes": []
+  },
+  {
+   "n": "Mjolnir",
+   "h": "1121",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B530544-A",
+   "port": "B",
+   "tl": 10,
+   "law": 4,
+   "pop": 5,
+   "codes": [
+    "Ni",
+    "Po",
+    "De"
+   ]
+  },
+  {
+   "n": "Narsil",
+   "h": "0927",
+   "pol": "sw",
+   "uwp": "B574A55-A",
+   "port": "B",
+   "tl": 10,
+   "law": 5,
+   "pop": 10,
+   "codes": [
+    "Ag",
+    "In"
+   ]
+  },
+  {
+   "n": "Orcrist",
+   "h": "1126",
+   "pol": "sw",
+   "uwp": "B8A6733-A",
+   "port": "B",
+   "tl": 10,
+   "law": 3,
+   "pop": 7,
+   "codes": []
+  },
+  {
+   "n": "Sacnoth",
+   "h": "1325",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "A775956-C",
+   "port": "A",
+   "tl": 12,
+   "law": 6,
+   "pop": 9,
+   "codes": [
+    "Ag",
+    "In"
+   ]
+  },
+  {
+   "n": "Steel",
+   "h": "1529",
+   "pol": "sw",
+   "uwp": "E655000-0",
+   "port": "E",
+   "tl": 0,
+   "law": 0,
+   "pop": 0,
+   "codes": []
+  },
+  {
+   "n": "Sting",
+   "h": "1525",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B645796-A",
+   "port": "B",
+   "tl": 10,
+   "law": 6,
+   "pop": 7,
+   "codes": [
+    "Ag"
+   ]
+  },
+  {
+   "n": "Tizon",
+   "h": "0922",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B586887-A",
+   "port": "B",
+   "tl": 10,
+   "law": 7,
+   "pop": 8,
+   "codes": [
+    "Ag",
+    "Ri"
+   ]
+  },
+  {
+   "n": "Tyrfing (Tyr)",
+   "h": "1324",
+   "base": "KM",
+   "pol": "sw",
+   "uwp": "B637735-A",
+   "port": "B",
+   "tl": 10,
+   "law": 5,
+   "pop": 7,
+   "codes": []
+  }
+ ],
+ "gueter": [
+  {
+   "g": "Nahrungsmittel",
+   "base": 500,
+   "buy": {
+    "Ag": 0.6,
+    "Ri": 0.8
+   },
+   "buyDef": 1.1,
+   "sell": {
+    "Ag": 0.5,
+    "In": 1.6,
+    "Ni": 1.3,
+    "Wa": 1.1
+   },
+   "sellDef": 0.9
+  },
+  {
+   "g": "Textilien & Konsumgueter",
+   "base": 800,
+   "buy": {
+    "Ag": 0.7,
+    "Ri": 0.9
+   },
+   "buyDef": 1.1,
+   "sell": {
+    "In": 1.4,
+    "Ni": 1.2
+   },
+   "sellDef": 0.9
+  },
+  {
+   "g": "Medizinprodukte",
+   "base": 5000,
+   "buy": {
+    "In": 0.8,
+    "Ri": 0.9
+   },
+   "buyDef": 1.2,
+   "sell": {
+    "Ni": 1.8
+   },
+   "sellDef": 1
+  },
+  {
+   "g": "Industrieprodukte",
+   "base": 2000,
+   "buy": {
+    "In": 0.7
+   },
+   "buyDef": 1.15,
+   "sell": {
+    "Ni": 1.5,
+    "Ag": 1.3,
+    "Ri": 1.1
+   },
+   "sellDef": 0.9
+  },
+  {
+   "g": "Maschinen & Ersatzteile",
+   "base": 3500,
+   "buy": {
+    "In": 0.75
+   },
+   "buyDef": 1.15,
+   "sell": {
+    "Ni": 1.4
+   },
+   "sellDef": 0.95
+  },
+  {
+   "g": "Hightech-Komponenten",
+   "base": 9000,
+   "buy": {
+    "In": 0.85
+   },
+   "buyDef": 1.2,
+   "sell": {},
+   "sellDef": 1
+  },
+  {
+   "g": "Rohstoffe & Erze",
+   "base": 400,
+   "buy": {
+    "Ni": 0.7,
+    "Po": 0.7,
+    "Va": 0.8
+   },
+   "buyDef": 1.1,
+   "sell": {
+    "In": 1.6
+   },
+   "sellDef": 0.85
+  },
+  {
+   "g": "Luxusgueter",
+   "base": 8000,
+   "buy": {
+    "Ri": 0.9,
+    "In": 0.95
+   },
+   "buyDef": 1.15,
+   "sell": {
+    "Ag": 1.4,
+    "Ni": 1.3
+   },
+   "sellDef": 0.9
+  },
+  {
+   "g": "Waffen & Ruestung",
+   "base": 4000,
+   "buy": {
+    "In": 0.9
+   },
+   "buyDef": 1.1,
+   "sell": {},
+   "sellDef": 1
+  }
+ ],
+ "routes": {
+  "old": [
+   [
+    "0930",
+    "1230"
+   ],
+   [
+    "1230",
+    "1232"
+   ]
+  ],
+  "new": [
+   [
+    "0930",
+    "1131"
+   ],
+   [
+    "1131",
+    "1331"
+   ],
+   [
+    "1331",
+    "1329"
+   ],
+   [
+    "1329",
+    "1529"
+   ],
+   [
+    "1529",
+    "1628"
+   ]
+  ]
+ },
+ "story": [
+  {
+   "termin": "Termin 1",
+   "titel": "Start auf Flamarion & der Datenkristall",
+   "status": "abgeschlossen",
+   "text": "Helli (Hellcroft Ganter) schickte uns zum Scout-Commander Anders Cesari auf Flamarion (Detached Duty Station). Helli hatte Cesari gegen die Sawworlder geholfen und 40 TB Daten abgesaugt – wir überbrachten den Datenkristall. In der Hafenbar „Pressurized pint“ (Besitzer Harlem) bekundeten wir unser Interesse an einem eigenen Schiff. Cesari offerierte die HighnDry im Ratenkauf: 40.000 Cr/Monat statt 143.000, Software für 1 Monat, 1.000 Cr pro Person Anzahlung – mit Vorkaufsrecht des Scout-Service. Erster Flug mit Michelle Corellis „Autumn Gold“."
+  },
+  {
+   "termin": "Termin 2",
+   "titel": "567-908: Die Graf-Forschungsstation",
+   "status": "abgeschlossen",
+   "text": "Zwischenstopp auf der Hausregel-Welt 567-908 (Forschungsposten, niemand bleibt länger als 6 Monate – Prof. Ryerson wurde dort verrückt). Die Graf-Forschungsstation liegt 4 km vom Landeplatz. Dann weiter nach Walston."
+  },
+  {
+   "termin": "Termin 3",
+   "titel": "Walston: Vulkan, Varga und Heldentum",
+   "status": "abgeschlossen",
+   "text": "Walston (SM 1232): Heimat der Varga, hundeartiger Humanoider, denen die Ancients vor 300.000 Jahren Bewusstsein geschenkt haben. Boss Gana erteilte Landederlaubnis. Orte: Smalltown, Central Lake (Hauptstadt), Dorf Salibari, Siedlung Barwin, Vulkan Mount Salibari mit Alderson's Huntern (bis 4 m Monster). Die HighnDry fanden wir im Vulkankrater – Konkurrenz (Scrapper) wurde vertrieben. 5 seismische Detonatoren scharf gemacht, Vulkan-Ausbruch: Lavafluss mit dem Turret verlangsamt, Barwin komplett evakuiert, eine Varga-Familie per Seilwinde gerettet. In Central Lake als Helden gefeiert, 6.000 Cr Belohnung von Minister Allen Greener. Ich lag zweimal bewusstlos (Schädel, Endurance 5→0)."
+  },
+  {
+   "termin": "Termin 4",
+   "titel": "Mithril-Lieferung (AKTUELL)",
+   "status": "läuft",
+   "text": "Status: Auf Flamarion, die HighnDry wird repariert, ich liege im Krankenhaus. Nach Genesung: Debrief + Briefing bei Anders Cesari. Auftrag des Scout-Service: Lieferung nach Mithril (Kleidung & Computerkomponenten für die Wartung). Ansprechpartner vor Ort: Egil Thodorson, Vorsteher der Landebahn. Bezahlung: 100.000 Cr für die gesamte Crew. Flugroute: Flammarion – Faldor – Datrillian – Caladbolg – Steel – Mithril."
+  }
+ ],
+ "personen": [
+  {
+   "name": "Anders Cesari",
+   "hexHeimat": "0930",
+   "rolle": "Scout-Commander, Auftraggeber",
+   "ort": "Flamarion (0930)",
+   "status": "Verbündeter/Auftraggeber",
+   "desc": "Solomani, ~70, graues Haar, Zigarre, blaue Uniform; Büro im 50er-Jahre-Detektivstil. Verkaufte uns die HighnDry im Ratenkauf, erteilt die Aufträge des Scout-Service."
+  },
+  {
+   "name": "Helli (Hellcroft Ganter)",
+   "hexHeimat": "0930",
+   "rolle": "Kontaktmann",
+   "ort": "Flamarion",
+   "status": "Bekanntschaft",
+   "desc": "Half Cesari gegen die Sawworlder (40 TB Daten abgesaugt), gab uns den Datenkristall für Cesari und vermittelte den ersten Kontakt."
+  },
+  {
+   "name": "Allen Greener",
+   "hexHeimat": "1232",
+   "rolle": "Minister auf Walston",
+   "ort": "Central Lake, Walston (1232)",
+   "status": "Bekanntschaft",
+   "desc": "Verwaltungspalast in Central Lake; zahlte nach dem Vulkan-Abenteuer 6.000 Cr Belohnung an die Crew."
+  },
+  {
+   "name": "Boss Gana",
+   "hexHeimat": "1232",
+   "rolle": "Varga-Boss",
+   "ort": "Walston (1232)",
+   "status": "Bekanntschaft",
+   "desc": "Anführer der Varga (hundeartige Humanoide, Bewusstsein von den Ancients geschenkt); erteilte uns die Landederlaubnis auf Walston."
+  },
+  {
+   "name": "Harlem",
+   "hexHeimat": "0930",
+   "rolle": "Barbesitzer",
+   "ort": "Flamarion",
+   "status": "Bekanntschaft",
+   "desc": "Besitzer der Hafenbar „Pressurized pint“, unserem Stammlokal auf Flamarion."
+  },
+  {
+   "name": "Michelle Corelli",
+   "hexHeimat": "0930",
+   "rolle": "Pilotin / Mitflug",
+   "ort": "Flamarion",
+   "status": "Bekanntschaft",
+   "desc": "Brachte uns mit ihrem Schiff „Autumn Gold“ auf die erste Tour."
+  },
+  {
+   "name": "Prof. Ryerson",
+   "hexHeimat": "1230",
+   "rolle": "Forscher (Randfigur)",
+   "ort": "567-908",
+   "status": "Erwähnt",
+   "desc": "Wurde auf der Graf-Forschungsstation verrückt. Niemand bleibt dort länger als 6 Monate."
+  },
+  {
+   "name": "Egil Thedorson",
+   "hexHeimat": "1628",
+   "rolle": "Vorsteher der Landebahn",
+   "ort": "Mithril (1628)",
+   "status": "Kommender Kontakt",
+   "desc": "Ansprechpartner des Scout-Service auf Mithril für die aktuelle Lieferung; Mithril ist eine Bergbaukolonie mit Minenarbeitern."
+  },
+  {
+   "name": "Kimberly",
+   "rolle": "Wachwolf",
+   "ort": "An Bord der HighnDry",
+   "status": "Crew-Mitglied (vierbeinig)",
+   "desc": "Unser Wachwolf an Bord."
+  }
+ ],
+ "bekannteWelten": [
+  {
+   "welt": "Flammarion (0930)",
+   "status": "Heimatbasis",
+   "text": "Detached Duty Station des Scout-Service (canon: Marinebasis + Scout-Wegstation). Startpunkt der Kampagne, HighnDry wird hier repariert. Bar: Pressurized pint."
+  },
+  {
+   "welt": "567-908 (1230)",
+   "status": "Hausregel-Welt",
+   "text": "Graf-Forschungsstation, 4 km vom Landeplatz. Niemand bleibt länger als 6 Monate (Prof. Ryerson wurde verrückt). Zwischenstopp Flamarion→Walston."
+  },
+  {
+   "welt": "Walston (1232)",
+   "status": "Besucht",
+   "text": "Varga-Heimat, Central Lake, Dorf Salibari, Siedlung Barwin, Vulkan Mount Salibari mit Alderson's Huntern. Als Helden gefeiert, 6.000 Cr Belohnung. Canon: Scout-Basis (IISS)."
+  },
+  {
+   "welt": "Faldor (1131)",
+   "status": "Nächster Stopp",
+   "text": "ERSTER ZWISCHENSTOPP der Mithril-Lieferung: kaum Wasser, TL 5, charismatische Diktatur, E-Hafen."
+  },
+  {
+   "welt": "Datrillian (1331)",
+   "status": "Geplant",
+   "text": "ZWEITER ZWISCHENSTOPP: E-Hafen, Oligarchie, TL 8 (Supraleiter)."
+  },
+  {
+   "welt": "Caladbolg (1329)",
+   "status": "Geplant",
+   "text": "Balkanisierte Agrarwelt ohne Zentralregierung, B-Hafen. Exportiert Nahrungsmittel, braucht Industriegüter – auch interessant als Handelsstopp. Canon: Scout-Basis."
+  },
+  {
+   "welt": "Steel (1529)",
+   "status": "Geplant",
+   "text": "Sterile Gartenwelt, E-Hafen – Zwischenstopp zum Tanken/Verstecken."
+  },
+  {
+   "welt": "Mithril (1628)",
+   "status": "Ziel",
+   "text": "Bergbaukolonie mit Minenarbeitern, Scout-Landeplatz (Egil Thedorson). Ziel der aktuellen Lieferung (100.000 Cr)."
+  }
+ ],
+ "chars": [
+  {
+   "name": "(Ich) – Charaktername eintragen",
+   "spieler": "Matthias",
+   "rolle": "Spieler-Charakter",
+   "status": "Im Krankenhaus (Flamarion), Endurance 5→0 nach Schädelverletzung",
+   "stats": {},
+   "notizen": "Von der Spin-Welt; zweimal bewusstlos auf Walston (Schädel, Endurance 5→0). Aktuell im Krankenhaus auf Flamarion."
+  },
+  {
+   "name": "Nanette",
+   "spieler": "Nanette",
+   "rolle": "Spieler-Charakter",
+   "status": "An Bord / Flamarion",
+   "stats": {},
+   "notizen": "Crew-Mitglied der HighnDry."
+  },
+  {
+   "name": "Cameron",
+   "spieler": "Cameron",
+   "rolle": "Pilot",
+   "status": "An Bord / Flamarion",
+   "stats": {},
+   "notizen": "Pilot der HighnDry."
+  }
+ ],
+ "ship": {
+  "schiff": {
+   "name": "HighnDry",
+   "klasse": "Typ-S Scout/Courier",
+   "tonnage": "100 dT",
+   "jump": "Jump 2",
+   "manover": "2 G",
+   "kraftwerk": "Fusions-Kraftwerk (Standard)",
+   "treibstoff": "Wasserstoff, Skimming möglich",
+   "laderaum": 12,
+   "bewaffnung": "Doppel-Laser-Turret",
+   "sensorik": "Erweiterte Sensoren (Scout-Ausstattung)",
+   "sonder": "Werkstatt (Workshop), Rettungskapsel",
+   "papiere": "Ratenkauf über den Scout-Service, Vorkaufsrecht des Scout-Service; geparkt auf Flamarion"
+  },
+  "besatzung": [
+   {
+    "name": "(Ich) – Charaktername eintragen",
+    "rolle": "Spieler-Charakter",
+    "status": "Krankenhaus Flamarion",
+    "bild": null
+   },
+   {
+    "name": "Nanette",
+    "rolle": "Spieler-Charakter",
+    "status": "An Bord",
+    "bild": "portrait-nanette.jpg"
+   },
+   {
+    "name": "Cameron",
+    "rolle": "Pilot",
+    "status": "An Bord",
+    "bild": "portrait-cameron.jpg"
+   },
+   {
+    "name": "Kimberly",
+    "rolle": "Wachwolf",
+    "status": "An Bord · vierbeiniges Besatzungsmitglied",
+    "bild": "portrait-kimberly.jpg",
+    "faehigkeiten": [
+     "Höchstentwickelter Geruchssinn (Aufspüren/Verfolgen)",
+     "Wachdienst: +Wurf auf Wachsamkeit",
+     "Beißen im Nahkampf",
+     "Tierische Intuition (lügt nie)"
+    ]
+   }
+  ],
+  "zustaende": [
+   {
+    "system": "Hülle",
+    "zustand": 100,
+    "note": "Reparatur auf Flamarion läuft/gelaufen (Termin 4)",
+    "effekt": "Ab 60 %: Struktur-Schadensmodifikator; ab 30 %: Gefahr von Dekompression (Hausregel)."
+   },
+   {
+    "system": "Antrieb (Jump)",
+    "zustand": 100,
+    "note": "Jump 2",
+    "effekt": "Unter 80 %: +Gefahr einer Fehl-Sprung-übung / längere Jump-Zeit (SL-Wurf)."
+   },
+   {
+    "system": "Manövriertriebwerk",
+    "zustand": 100,
+    "note": "",
+    "effekt": "Unter 50 %: –1 G Beschleunigung – Flucht aus Gefecht erschwert."
+   },
+   {
+    "system": "Kraftwerk",
+    "zustand": 100,
+    "note": "",
+    "effekt": "Unter 60 %: –1 auf Strom-hungrige Systeme (Turret, Sensoren)."
+   },
+   {
+    "system": "Laser-Turret (Doppellaser)",
+    "zustand": 100,
+    "note": "Wurde auf Walston gegen den Lavafluss eingesetzt"
+   },
+   {
+    "system": "Sensoren",
+    "zustand": 100,
+    "note": "Erweiterte Scout-Sensorik",
+    "effekt": "Unter 80 %: –1 auf Sensor-Würfe; unter 50 %: –2 (Hausregel)."
+   },
+   {
+    "system": "Softwarelizenzen",
+    "zustand": 100,
+    "note": "Cesari lieferte Software für 1 Monat – Verlängerung klären!"
+   }
+  ],
+  "finanzen": {
+   "credits": null,
+   "monatsrate": 40000,
+   "kosten": [
+    {
+     "posten": "Ratenzahlung Scout-Service",
+     "betrag": 40000
+    },
+    {
+     "posten": "Lebenshaltung (3 Besatzung)",
+     "betrag": 6000
+    },
+    {
+     "posten": "Treibstoff/Slush je nach Sprung",
+     "betrag": 2000
+    }
+   ],
+   "hinweis": "Credits-Bestand bitte vom SL/Spieler eintragen (Feld finanzen.credits in daten.json).",
+   "transaktionen": [
+    {
+     "datum": "Termin 3",
+     "posten": "Belohnung Walston (Minister Greener)",
+     "betrag": 6000
+    },
+    {
+     "datum": "Termin 4",
+     "posten": "Vereinbarte Monatsrate Scout-Service (offen bis Zahlung)",
+     "betrag": -40000
+    }
+   ]
+  },
+  "faelligkeiten": [
+   {
+    "was": "Monatsrate HighnDry (Scout-Service)",
+    "betrag": 40000,
+    "faellig": "2027-01-04",
+    "intervallTage": 30
+   },
+   {
+    "was": "Softwarelizenzen (Verlängerung)",
+    "betrag": null,
+    "faellig": "2027-01-04",
+    "intervallTage": 30
+   },
+   {
+    "was": "Jährliche Wartung (Annual Overhaul)",
+    "betrag": 10000,
+    "faellig": "2027-06-04",
+    "intervallTage": 365
+   }
+  ],
+  "auftraege": [
+   {
+    "was": "Mithril-Lieferung (Scout-Service)",
+    "betrag": 100000,
+    "status": "läuft",
+    "route": "Flammarion – Faldor – Datrillian – Caladbolg – Steel – Mithril",
+    "ansprech": "Egil Thedorson (Mithril), Anders Cesari (Flammarion)"
+   },
+   {
+    "was": "Walston-Auftrag (Vulkan/Barwin)",
+    "betrag": 6000,
+    "status": "abgeschlossen",
+    "ansprech": "Allen Greener"
+   }
+  ],
+  "inventar": [
+   {
+    "item": "Lieferung Mithril: Kleidung & Computerkomponenten",
+    "anzahl": "12 t",
+    "ort": "Laderaum",
+    "wert": null,
+    "tonnen": 12
+   },
+   {
+    "item": "Werkzeug & Ersatzteile (Werkstatt)",
+    "anzahl": "div.",
+    "ort": "Werkstatt",
+    "wert": null,
+    "tonnen": 0
+   },
+   {
+    "item": "Ausrüstung Medizin/Survival",
+    "anzahl": "div.",
+    "ort": "Stauraum",
+    "wert": null,
+    "tonnen": 0
+   }
+  ],
+  "log": [
+   {
+    "datum": "Termin 3",
+    "ereignis": "HighnDry im Vulkankrater auf Walston gefunden, Scrapper vertrieben, Schiff geborgen. Turret gegen Lavafluss eingesetzt."
+   },
+   {
+    "datum": "Termin 3",
+    "ereignis": "6.000 Cr Belohnung von Walston (Minister Greener)."
+   },
+   {
+    "datum": "Termin 4",
+    "ereignis": "Reparatur auf Flamarion; Charakter im Krankenhaus; neuer Auftrag: Mithril-Lieferung (100.000 Cr)."
+   }
+  ],
+  "software": [
+   {
+    "name": "Jump-Kontrolle (Jump/1)",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   },
+   {
+    "name": "Manöver-/Verkehrsprogramm",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   },
+   {
+    "name": "Pilot/Navigation",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   },
+   {
+    "name": "Feuerkontrolle (Doppellaser)",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   },
+   {
+    "name": "Bibliotheks-/Datenprogramm",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   },
+   {
+    "name": "Elektronik/Komm-Antwortprogramm",
+    "lizenz": "Cesari · 1 Monat",
+    "status": "lizenziert – Verlängerung offen!"
+   }
+  ],
+  "kajuten": {
+   "staterooms": 4,
+   "belegt": 3,
+   "frei": 1,
+   "lowBerths": 4,
+   "hinweis": "Typ-S: 4 Staterooms (typisch), 1 frei – Platz für einen Passagier oder Gast. 4 Tiefkühlkammern (Low Berths) vorhanden."
+  },
+  "treibstoff": {
+   "standProzent": 100,
+   "plantageT": 20,
+   "bedarfProSprungT": 20,
+   "art": "Gekauft auf Flamarion (Wasserstoff) · Skimming/Wasserstoffaufbereitung möglich",
+   "hinweis": "Jump 2 benötigt 20 dT Plantage – nach 2 Sprügen Vollbetankung nötig (Refuelling einplanen: Preis/Zeit am Hafen)."
+  },
+  "schadensLog": [
+   {
+    "datum": "Termin 3",
+    "system": "Hülle & Turret",
+    "schaden": "Vulkaneinsatz auf Walston (Lavafluss, Krater-Bergung)",
+    "reparatur": "Werftaufenthalt Flamarion (Termin 4)",
+    "kosten": null,
+    "status": "repariert"
+   },
+   {
+    "datum": "Termin 2",
+    "system": "Diverses",
+    "schaden": "Schiff lag wochenlang im Vulkankrater (Scrapper hatten Zutritt)",
+    "reparatur": "Systemcheck + Cesari-Software-Paket",
+    "kosten": null,
+    "status": "behoben"
+   }
+  ],
+  "bekannteFeinde": [
+   {
+    "name": "Scrapper-Bande (Walston)",
+    "ort": "Walston (Ruinenfeld)",
+    "grund": "Vertrieben – könnten nach Rache trachten"
+   },
+   {
+    "name": "Barwin & Konsorten (Unbekannt)",
+    "ort": "Walston",
+    "grund": "Auseinandersetzung um Vulkan-Auftrag, Motiv/Name noch unklar"
+   }
+  ]
+ },
+ "spiel": {
+  "jahr": 1105,
+  "tagImJahr": 192,
+  "refDatum": "2026-12-04",
+  "ortszeit": "Flamarion (0930)",
+  "notiz": "Imperiales Datum Format JJJJ-Tag. Vom SL in daten.json unter 'spiel' anpassen."
+ },
+ "news": [
+  {
+   "welt": "Mithril (1628)",
+   "tag": "Termin 4",
+   "text": "Nachfrage nach Computerkomponenten und Kleidung steigt – Händler am Raumhafen zahlen gut. Gerüchte über verzögerte Scout-Service-Lieferungen."
+  },
+  {
+   "welt": "Walston (1131)",
+   "tag": "Termin 3-4",
+   "text": "Nach dem Vulkanausbruch: Bergungsfirmen und Scrapper streiten überg Schrott-Rechte im Ruinenfeld. Behörde warnt vor Plünderern."
+  },
+  {
+   "welt": "Flammarion (0930)",
+   "tag": "Termin 4",
+   "text": "Scout-Service-Wegstation meldet vollen Betrieb: mehrere Schiffe in Reparatur. Werft-Slots knapp, Software-Händler Cesari wirbt für Lizenz-Verlängerungen."
+  }
+ ],
+ "version": 2
+}
