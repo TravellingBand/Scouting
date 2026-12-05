@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "worlds": [
   {
    "n": "Asteltine",
@@ -1413,7 +1413,13 @@
    "termin": "Termin 4",
    "titel": "Mithril-Lieferung (AKTUELL)",
    "status": "läuft",
-   "text": "Status: Auf Flamarion, die HighnDry wird repariert, ich liege im Krankenhaus. Nach Genesung: Debrief + Briefing bei Anders Cesari. Auftrag des Scout-Service: Lieferung nach Mithril (Kleidung & Computerkomponenten für die Wartung). Ansprechpartner vor Ort: Egil Thodorson, Vorsteher der Landebahn. Bezahlung: 100.000 Cr für die gesamte Crew. Flugroute: Flammarion – Faldor – Datrillian – Caladbolg – Steel – Mithril."
+   "text": "Status: Auf Flamarion, die HighnDry wird repariert, Eladio wird im Krankenhaus gesund gepflegt (inzwischen genesen und entlassen). Debrief + Briefing bei Anders Cesari. Auftrag des Scout-Service: Lieferung nach Mithril (Kleidung & Computerkomponenten für die Wartung). Ansprechpartner vor Ort: Egil Thodorson, Vorsteher der Landebahn. Bezahlung: 100.000 Cr für die gesamte Crew; dazu volle Ausstattung für die Krankenstation (inkl. Medi-Kit). Flugroute: Flammarion – Faldor – Datrillian – Caladbolg – Steel – Mithril. Sprung nach Faldor (Astrogation-Training Woche 5 im Jump), getankt und weiter nach Datrillian: dort Begegnung mit einem großen Containerschiff (Subsidized Liner, ~1011 Mio Cr).",
+   "notizen": [
+    {
+     "spieler": "Eladio",
+     "text": "Faldor: kaum Wasser, TL 5, Diktatur · Datrillian: E-Klasse-Starport, Oligarchie, TL 8 · Caladbolg: TL 10, dünn besiedelt, ohne Zentralregierung, B-Hafen, produziert landwirtschaftliche Güter, braucht industrielle Güter · DARRIAN: TL 16 (früher 18/19), Milliarden Einwohner, Hauptplanet des Darrian Empire, isolationistisch, besitzt den Star Trigger (kann Planeten/Sterne zerstören); Scouts haben Beziehungen zu den Darrians (Anders)."
+    }
+   ]
   }
  ],
  "personen": [
@@ -1474,7 +1480,7 @@
    "desc": "Wurde auf der Graf-Forschungsstation verrückt. Niemand bleibt dort länger als 6 Monate."
   },
   {
-   "name": "Egil Thedorson",
+   "name": "Egil Thodorson",
    "hexHeimat": "1628",
    "rolle": "Vorsteher der Landebahn",
    "ort": "Mithril (1628)",
@@ -1507,13 +1513,13 @@
   },
   {
    "welt": "Faldor (1131)",
-   "status": "Nächster Stopp",
-   "text": "ERSTER ZWISCHENSTOPP der Mithril-Lieferung: kaum Wasser, TL 5, charismatische Diktatur, E-Hafen."
+   "status": "Besucht (Tankstopp, Termin 4)",
+   "text": "ERSTER ZWISCHENSTOPP der Mithril-Lieferung: kaum Wasser, TL 5, charismatische Diktatur, E-Hafen. Getankt und gleich weitergesprungen (Termin 4)."
   },
   {
    "welt": "Datrillian (1331)",
-   "status": "Geplant",
-   "text": "ZWEITER ZWISCHENSTOPP: E-Hafen, Oligarchie, TL 8 (Supraleiter)."
+   "status": "Aktuelle Position (Termin 4)",
+   "text": "ZWEITER ZWISCHENSTOPP: E-Hafen, Oligarchie, TL 8 (Supraleiter). Nach dem Sprung: großes Containerschiff gesichtet (Subsidized Liner, ~1011 Mio Cr)."
   },
   {
    "welt": "Caladbolg (1329)",
@@ -1528,17 +1534,43 @@
   {
    "welt": "Mithril (1628)",
    "status": "Ziel",
-   "text": "Bergbaukolonie mit Minenarbeitern, Scout-Landeplatz (Egil Thedorson). Ziel der aktuellen Lieferung (100.000 Cr)."
+   "text": "Bergbaukolonie mit Minenarbeitern, Scout-Landeplatz (Egil Thodorson). Ziel der aktuellen Lieferung (100.000 Cr)."
+  },
+  {
+   "welt": "Darrian (0627)",
+   "status": "Beschrieben (Termin 4)",
+   "text": "Hauptplanet des Darrian Empire: TL 16 (früher 18/19), Milliarden Einwohner, isolationistisch, besitzt den Star Trigger (kann Planeten/Sterne zerstören). Der Scout-Service pflegt Beziehungen zu den Darrians (so Anders Cesari im Briefing)."
   }
  ],
  "chars": [
   {
-   "name": "(Ich) – Charaktername eintragen",
+   "name": "Eladio Miskov",
    "spieler": "Matthias",
-   "rolle": "Spieler-Charakter",
-   "status": "Im Krankenhaus (Flamarion), Endurance 5→0 nach Schädelverletzung",
-   "stats": {},
-   "notizen": "Von der Spin-Welt; zweimal bewusstlos auf Walston (Schädel, Endurance 5→0). Aktuell im Krankenhaus auf Flamarion."
+   "rolle": "Spieler-Charakter · Ex-Navy (Leutnant)",
+   "status": "An Bord / Flamarion · genesen, aus dem Krankenhaus entlassen (Termin 4)",
+   "stats": {
+    "STR": "6 (+0)",
+    "DEX": "5 (-1)",
+    "END": "5 (-1) · genesen (war 0 im Krankenhaus)",
+    "INT": "9 (+1)",
+    "EDU": "10 (+1)",
+    "SOC": "9 (+1)",
+    "Astrogation": "1",
+    "Broker": "2",
+    "Electronics (Sensors)": "1",
+    "Engineer (M-Drive)": "1",
+    "Engineer (Power)": "1",
+    "Gunner (Turret)": "2",
+    "Gun Combat (Energy Weapons)": "1",
+    "Mechanic": "1",
+    "Medic": "1",
+    "Cybernetics": "1",
+    "Robotics": "1",
+    "Waffe": "Laser Carbine TL9 (4 kg)",
+    "Credits": "670",
+    "⚠ OFFEN": "Laser-Carbine-Schaden klären: 3D6 (Regelwerk) oder 4D6 (Roll20-Blatt)? Gruppe entscheiden lassen!"
+   },
+   "notizen": "Mensch, 37 Jahre, geboren auf Lumen-IX (TL 9, Law 7, Mond im Ophiuchus-Randgebiet); Eltern Dr. Elara Miskov (Astrogeologin) & Dr. Kai Miskov (Biochemiker), Institut für Oberflächenprozesse und Lebensformen, Hauptstadt Lux Aeterna. Navy, 4 Termine Line/Crew: Starhand → Ensign → Lieutenant; im Raumkampf linkes Auge verloren → Cyberauge. Lebensereignis: 5 Jahre Gefängnis. Traits: Danger Sense (DEX 8+ Ausweichen auch bei Überraschung), Sensor Ace (Vorteil beim Raketen-Spoofen, Sensor-Stören, Schiffsscan), Cybernetics Points 3+END. Verknüpfungen: Dominik, Maya. In Ausbildung: Astrogation (Studium, Woche 5 im Jump nach Faldor, Termin 4). Lebenshaltung 2.000 Cr/Monat; 2 Power Packs gekauft. Untrainiert (0): Athletics, Electronics-Basis, Engineer-Basis, Gun Combat-Basis, Gunner-Basis, Melee, Pilot, Science, VaccSuit. Psionik: keine."
   },
   {
    "name": "Nanette",
@@ -1569,14 +1601,14 @@
    "laderaum": 12,
    "bewaffnung": "Doppel-Laser-Turret",
    "sensorik": "Erweiterte Sensoren (Scout-Ausstattung)",
-   "sonder": "Werkstatt (Workshop), Rettungskapsel",
-   "papiere": "Ratenkauf über den Scout-Service, Vorkaufsrecht des Scout-Service; geparkt auf Flamarion"
+   "sonder": "Werkstatt (Workshop), Rettungskapsel, Krankenstation voll ausgestattet (inkl. Medi-Kit, Termin 4)",
+   "papiere": "Ratenkauf über den Scout-Service, Vorkaufsrecht des Scout-Service; unterwegs auf der Mithril-Route, aktuell im System Datrillian (Termin 4)"
   },
   "besatzung": [
    {
-    "name": "(Ich) – Charaktername eintragen",
+    "name": "Eladio Miskov",
     "rolle": "Spieler-Charakter",
-    "status": "Krankenhaus Flamarion",
+    "status": "An Bord · genesen",
     "bild": null
    },
    {
@@ -1703,7 +1735,7 @@
     "betrag": 100000,
     "status": "läuft",
     "route": "Flammarion – Faldor – Datrillian – Caladbolg – Steel – Mithril",
-    "ansprech": "Egil Thedorson (Mithril), Anders Cesari (Flammarion)"
+    "ansprech": "Egil Thodorson (Mithril), Anders Cesari (Flammarion)"
    },
    {
     "was": "Walston-Auftrag (Vulkan/Barwin)",
@@ -1733,6 +1765,13 @@
     "ort": "Stauraum",
     "wert": null,
     "tonnen": 0
+   },
+   {
+    "item": "Krankenstations-Ausstattung (Medi-Kit etc., Scout-Service)",
+    "anzahl": "voll",
+    "ort": "Krankenstation",
+    "wert": null,
+    "tonnen": 0
    }
   ],
   "log": [
@@ -1746,7 +1785,11 @@
    },
    {
     "datum": "Termin 4",
-    "ereignis": "Reparatur auf Flamarion; Charakter im Krankenhaus; neuer Auftrag: Mithril-Lieferung (100.000 Cr)."
+    "ereignis": "Reparatur abgeschlossen; Eladio genesen entlassen; Debrief bei Cesari: Mithril-Lieferung (100.000 Cr) + volle Ausstattung der Krankenstation (Medi-Kit etc.)."
+   },
+   {
+    "datum": "Termin 4",
+    "ereignis": "Sprung nach Faldor (Astrogation-Training Woche 5 im Jump), getankt; Sprung nach Datrillian, dort großes Containerschiff (Subsidized Liner, ~1011 Mio Cr) gesichtet."
    }
   ],
   "software": [
@@ -1830,7 +1873,7 @@
   "jahr": 1105,
   "tagImJahr": 192,
   "refDatum": "2026-12-04",
-  "ortszeit": "Flamarion (0930)",
+  "ortszeit": "Datrillian (1331) · im System (Termin 4)",
   "notiz": "Imperiales Datum Format JJJJ-Tag. Vom SL in daten.json unter 'spiel' anpassen."
  },
  "news": [
@@ -1850,5 +1893,5 @@
    "text": "Scout-Service-Wegstation meldet vollen Betrieb: mehrere Schiffe in Reparatur. Werft-Slots knapp, Software-Händler Cesari wirbt für Lizenz-Verlängerungen."
   }
  ],
- "version": 2
+ "version": 5
 }
