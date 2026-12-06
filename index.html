@@ -536,7 +536,8 @@ var SHIP = {
   auftraege: [
     {was: "Mithril-Lieferung (Scout-Service)", betrag: 100000, status: "l\u00e4uft",
      route: "Flammarion \u2013 Faldor \u2013 Datrillian \u2013 Caladbolg \u2013 Steel \u2013 Mithril",
-     ansprech: "Egil Thodorson (Mithril), Anders Cesari (Flammarion)"},
+     ansprech: "Egil Thodorson (Mithril), Anders Cesari (Flammarion)",
+     bedingungen: "Treibstoff & Verpflegung zahlt der Scout-Service"},
     {was: "Walston-Auftrag (Vulkan/Barwin)", betrag: 6000, status: "abgeschlossen", ansprech: "Allen Greener"}
   ],
   inventar: [
@@ -1084,7 +1085,8 @@ function renderHome() {
   document.getElementById("homeAuftrag").innerHTML = "<div class='note' style='margin:0 0 8px 0'>Aktueller Auftrag</div>" +
     (auf ? "<div class='kcard'><h3>" + esc(auf.was) + lockMark(auf) + "</h3><div class='kstats'>" +
       kstat("Wert", fmt(auf.betrag) + " Cr") + (auf.route ? kstat("Route", esc(auf.route)) : "") +
-      (auf.ansprech ? kstat("Ansprech", esc(auf.ansprech)) : "") + "</div></div>"
+      (auf.ansprech ? kstat("Ansprech", esc(auf.ansprech)) : "") +
+      (auf.bedingungen ? kstat("Bedingungen", esc(auf.bedingungen)) : "") + "</div></div>"
       : "<div class='note'>Kein Auftrag aktiv.</div>") +
     "<div class='note' style='margin:12px 0 8px 0'>F\u00e4lligkeiten</div>" +
     (dl.slice(0, 3).map(function (x) {
@@ -1246,6 +1248,10 @@ function renderStory() {
   var f = document.getElementById("storyFilter").value;
   var items = vis(STORY).filter(function (st) {
     return f === "alle" || (f === "lauft" ? st.status === "l\u00e4uft" : st.status === "abgeschlossen");
+  });
+  items = items.slice().sort(function (a, b) {
+    var ka = /\d+/.exec(a.termin || ""), kb = /\d+/.exec(b.termin || "");
+    return (kb ? parseInt(kb[0], 10) : 0) - (ka ? parseInt(ka[0], 10) : 0);
   });
   document.getElementById("storyList").innerHTML = items.map(function (st) {
     var lauf = st.status === "l\u00e4uft";
@@ -1442,7 +1448,8 @@ function renderShip() {
       return "<div class='kcard'><div class='thead' style='display:flex;gap:10px;align-items:baseline;flex-wrap:wrap'><h3>" + esc(a.was) +
         "</h3><span class='" + (lauf ? "chip" : "st") + "' style='" + (lauf ? "" : "background:#1a2547;color:#8ea0cc;font-size:11px;padding:2px 10px;border-radius:9px") + "'>" + esc(a.status) + "</span></div>" +
         "<div class='kstats'>" + (a.betrag ? kstat("Wert", fmt(a.betrag) + " Cr") : "") +
-        (a.route ? kstat("Route", a.route) : "") + (a.ansprech ? kstat("Ansprechpartner", a.ansprech) : "") + "</div></div>";
+        (a.route ? kstat("Route", a.route) : "") + (a.ansprech ? kstat("Ansprechpartner", a.ansprech) : "") +
+        (a.bedingungen ? kstat("Bedingungen", a.bedingungen) : "") + "</div></div>";
     }).join("") || "";
 
   // --- Inventar / Laderaum ---
