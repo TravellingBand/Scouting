@@ -14,7 +14,7 @@ Wir sind auf Flamarion und unser Schiff wird repariert.
 
 Ich werde im Krankenhaus gesund gepflegt. Nach meiner Genesung gehen wir zu Anders Cesari zum Debrief und Briefing für den nächsten Auftrag. Auf Mithril gibt es hauptsächlich Minenarbeiter etc. Es braucht eine Lieferung des Scout-Service für Mithril. Unser Ansprechpartner wäre Egil Thedorson, Vorsteher der Landebahn von Mithril. Es ist keine große Lieferung (Kleidung und Computerkomponenten für die Wartung). Wir bekommen für unsere Krankenstation eine volle Ausstattung (inkl. Medi-Kit etc.).
 
-Unsere Flugroute: Flamarion, Faldor, Datrillian, Caladbolg, Steel, Mithril. Bezahlung: 100.000 Credits für die gesamte Crew.
+Unsere Flugroute: Flammarion, Faldor, Datrillian, Caladbolg, Steel, Mithril. Bezahlung: 100.000 Credits für die gesamte Crew.
 
 Faldor: kaum Wasser, Techlevel 5, Diktatur.
 
