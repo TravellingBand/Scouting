@@ -52,6 +52,9 @@
   .kcard .kstats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .kcard .kstat { background: #1a2547; border-radius: 8px; padding: 5px 11px; font-size: 12px; color: #dbe4f3; }
   .kcard .kstat b { color: #ffd166; }
+  .charsheet .cs-sec { color: #ffd166; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin: 10px 0 3px 0; }
+  .charsheet .cs-attrs .kstat { background: #233257; font-size: 13px; }
+  .charsheet .cs-attrs .kstat b { font-size: 14px; }
   .chip { display: inline-block; background: #1a2547; color: #ffd166; border: 1px solid #2b3a67; border-radius: 6px;
     padding: 1px 7px; font-size: 11px; font-weight: 700; cursor: pointer; margin: 0 2px; }
   .chip:hover { background: #ffd166; color: #111; }
@@ -239,7 +242,8 @@
   <div class="note" id="routePlan" style="display:none"></div>
 </div>
 
-<!-- ===== KARTEN-LAYER ===== -->
+<!-- ===== KARTEN-LAYER + KARTE (nur in Karten-Reitern sichtbar) ===== -->
+<div id="mapArea">
 <div class="bar" id="maplayers">
   <div style="font-size:12px;color:#8ea0cc;padding-bottom:3px">Karte:</div>
   <label class="lyrchk"><input type="checkbox" id="lyBasen" checked /> Basen</label>
@@ -262,6 +266,7 @@
   <span class="chip" onclick="focusCode('Wa')">Wa</span> <span class="chip" onclick="focusCode('De')">De</span>.
   Dauer: 1 Woche pro Sprung (Jump 2) + 2 Tage Hafen/Manöver.
   Gold gestrichelt = aktuelle Kampagnenroute, Blau = bisherige Route. Hausmodell – der SL kann Preise im GUETER-Array überschreiben.
+</div>
 </div>
 
 <!-- ===== SPIELSTORY ===== -->
@@ -297,7 +302,7 @@
   <div class="bar" style="align-items:center">
     <div><label>Anzeige</label><select id="kontaktMode">
       <option value="personen">Personen</option><option value="welten">Bekannte Welten</option>
-      <option value="chars">Charakterkarten</option>
+      <option value="chars">Charakterbogen</option>
     </select></div>
   </div>
   <div id="kontaktList"></div>
@@ -1213,16 +1218,26 @@ function renderKontakte() {
         "<div class='kdesc'>" + esc(w.text) + "</div></div>";
     }).join("");
   } else {
-    el.innerHTML = "<div class='note' style='margin:0 0 10px 0'>Charakterkarten \u2013 Werte &amp; Details pflegt der SL / die Spieler in daten.json (Feld &quot;chars&quot;).</div>" +
+    el.innerHTML = "<div class='note' style='margin:0 0 10px 0'>Charakterb\u00f6gen der Crew &ndash; Werte &amp; Details pflegt der SL / die Spieler in daten.json (Feld &quot;chars&quot; \u2192 stats[] und notizen).</div>" +
     CHARS.map(function (c) {
       if (c.geheim && !SL_MODE) return "";
-      var st = "";
-      Object.keys(c.stats || {}).forEach(function (k) { st += kstat(k, c.stats[k]); });
-      return "<div class='kcard'><h3>" + esc(c.name) + lockMark(c) + "</h3><div class='ksub'>" + esc(c.rolle) +
-        " \u00b7 Spieler: " + esc(c.spieler) + "</div>" +
-        "<div class='kdesc'><b>Status:</b> " + esc(c.status) + "<br>" + esc(c.notizen) + "</div>" +
-        (st ? "<div class='kstats'>" + st + "</div>" : "") + "</div>";
-    }).join("");
+      var ATTR = ["STR", "DEX", "END", "INT", "EDU", "SOC", "PSI"];
+      var attrs = [], skills = [], misc = [];
+      Object.keys(c.stats || {}).forEach(function (k) {
+        var s = kstat(k, c.stats[k]);
+        if (ATTR.indexOf(k) !== -1) attrs.push(s);
+        else if (k.charAt(0) === "\u26a0" || ["Waffe", "Credits", "Bargeld", "R\u00fcstung", "Ausr\u00fcstung", "Gear"].indexOf(k) !== -1) misc.push(s);
+        else skills.push(s);
+      });
+      var sec = function (titel, arr, slim) {
+        return arr.length ? "<div class='cs-sec'>" + titel + "</div><div class='kstats" + (slim ? " cs-attrs" : "") + "'>" + arr.join("") + "</div>" : "";
+      };
+      return "<div class='kcard charsheet'><h3>&#127918; " + esc(c.name) + lockMark(c) + "</h3><div class='ksub'>" + esc(c.rolle) +
+        " \u00b7 Spieler: " + esc(c.spieler) + " \u00b7 " + esc(c.status) + "</div>" +
+        sec("Attribute", attrs, true) + sec("Skills", skills) + sec("Ausr\u00fcstung & Sonstiges", misc) +
+        (c.notizen ? "<div class='kdesc' style='margin-top:8px'><b>Hintergrund & Notizen:</b> " + esc(c.notizen) + "</div>" : "") +
+        "</div>";
+    }).join("") || "<div class='note'>Keine Eintr\u00e4ge.</div>";
   }
 }
 function focusPerson(i) {
@@ -1259,6 +1274,7 @@ function setMode(m) {
   document.getElementById("pNotes").className = "panel" + (m === "notes" ? " active" : "");
   document.getElementById("tabArchiv").className = "tab" + (m === "archiv" ? " active" : "");
   document.getElementById("pArchiv").className = "panel" + (m === "archiv" ? " active" : "");
+  document.getElementById("mapArea").style.display = (m === "archiv" || m === "ship" || m === "story" || m === "notes") ? "none" : "block";
   document.getElementById("legend").innerHTML =
     "<span class='dot' style='background:#22c58b'></span>Gewählte Route" +
     Object.keys(POLC).map(function (k) { return "<span class='dot' style='background:" + POLC[k] + "'></span>" + POLN[k]; }).join("") +
