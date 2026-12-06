@@ -58,6 +58,18 @@
   .kcard.cl { cursor: pointer; }
   .kcard.cl:hover { border-color: #ffd166; }
   #focusinfo { font-size: 12px; color: #ffd166; padding: 4px 8px 0 8px; }
+  #maptip { position: fixed; display: none; pointer-events: none; z-index: 80; max-width: 320px; background: #101830; border: 1px solid #2b3a67; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #c9d4ef; box-shadow: 0 8px 24px rgba(0,0,0,.5); line-height: 1.5; }
+  #maptip .mt-kopf { font-size: 14px; font-weight: 700; color: #fff; }
+  #maptip .mt-hex { color: #ffd166; font-weight: 400; font-size: 12px; }
+  #maptip .mt-uwp { color: #8ea0cc; font-size: 11.5px; margin: 2px 0 6px 0; }
+  #maptip .mt-sec { color: #ffd166; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin: 7px 0 3px 0; }
+  #maptip .mt-li { padding: 1px 0; }
+  #maptip .mt-more { color: #8ea0cc; font-style: italic; }
+  #maptip .mt-none { color: #8ea0cc; font-style: italic; }
+  #maptip .mt-archiv { margin-top: 8px; padding-top: 7px; border-top: 1px solid #2b3a67; }
+  #maptip .mt-archiv a { color: #4d7cfe; cursor: pointer; text-decoration: underline; font-weight: 600; }
+  #maptip .mt-archiv a:hover { color: #7fa3ff; }
+  #map svg g { cursor: pointer; }
   .note { margin-top: 10px; color: #7f93c4; font-size: 11.5px; line-height: 1.6; }
   #mapwrap { background: radial-gradient(ellipse at 40% 30%, #16224a 0%, #0b1020 70%); border: 1px solid #2b3a67; border-radius: 10px; padding: 6px; margin-top: 14px; }
   #mapsvg { width: 100%; height: auto; display: block; }
@@ -136,6 +148,7 @@
 </head>
 <body>
 <div id="livebar"></div>
+<div id="maptip"></div>
 <h1>&#128741; Händler-Konsole – HighnDry</h1>
 <div class="sub">Handelsgut-Finder (billig einkaufen / teuer verkaufen) &amp; Routen-Analyse mit Karte · 90 Welten · an Mongoose angelehntes Hausmodell · SL kann Preise überschreiben</div>
 
@@ -173,10 +186,8 @@
 <div class="panel active" id="pHome">
   <div class="bootline" id="bootline"></div>
   <div class="stats" id="homeKpis"></div>
-  <div class="homegrid">
-    <div><div id="homeAuftrag"></div><div id="homeDue"></div></div>
-    <div><div id="homeNews"></div><div id="homeDice"></div></div>
-  </div>
+  <div id="homeAuftrag"></div>
+  <div id="homeDue"></div>
 </div>
 
 <!-- ===== FINDER ===== -->
@@ -822,6 +833,10 @@ function drawMap() {
           stroke: "#0b1020", "stroke-width": 1, transform: "rotate(45 " + (p[0]+12) + " " + (p[1]-12) + ")" }, g);
     }
     g.addEventListener("click", (function (ww) { return function () { clickWorld(ww); }; })(w));
+    el("circle", { cx: p[0], cy: p[1], r: 16, fill: "rgba(0,0,0,0)", stroke: "none" }, g);
+    g.addEventListener("mouseenter", (function (ww) { return function (e) { showMapTip(ww, e); }; })(w));
+    g.addEventListener("mousemove", moveMapTip);
+    g.addEventListener("mouseleave", hideMapTip);
   });
 }
 function hexPts(x, y, r) {
@@ -839,6 +854,90 @@ function clickWorld(w) {
     document.getElementById("von").value = w.n; state.lastClick = "von";
   }
   setMode("route"); renderRoute();
+}
+
+// ---------- Karten-Tooltip (Hover: Personen + Ereignisse) ----------
+var MAPTIP_W = null;
+function worldPersonen(w) {
+  return vis(PERSONEN).filter(function (p) {
+    return p.hexHeimat === w.h || p.hexAktuell === w.h || hexFromText(p.ort) === w.h ||
+      ((p.ort || "").toLowerCase().indexOf(w.n.toLowerCase()) !== -1);
+  });
+}
+function worldEreignisse(w) {
+  if (!ARCHIV) return null;
+  var n = w.n.toLowerCase();
+  return ARCHIV.kalender.filter(function (k) {
+    return ((k.ort || "").toLowerCase().indexOf(n) !== -1);
+  });
+}
+function mapTipHTML(w) {
+  var ps = worldPersonen(w);
+  var ev = worldEreignisse(w);
+  var h = "<div class='mt-kopf'>" + esc(w.n) + " <span class='mt-hex'>(" + esc(w.h) + ")</span></div>" +
+    "<div class='mt-uwp'>UWP " + esc(w.uwp || "-") + " \u00b7 TL " + esc(String(w.tl != null ? w.tl : "-")) + "</div>";
+  if (ps.length) {
+    h += "<div class='mt-sec'>&#128100; Personen</div>";
+    ps.slice(0, 5).forEach(function (p) {
+      var ctx = p.hexHeimat === w.h ? "Heimat" : (p.hexAktuell === w.h ? "aktuell hier" : "Aufenthalt");
+      h += "<div class='mt-li'>\u2022 <b>" + esc(p.name) + "</b> \u2013 " + esc(p.rolle || "") + " <span style='color:#8ea0cc'>(" + ctx + ")</span></div>";
+    });
+    if (ps.length > 5) h += "<div class='mt-li mt-more'>+ " + (ps.length - 5) + " weitere</div>";
+  } else {
+    h += "<div class='mt-sec'>&#128100; Personen</div><div class='mt-none'>Keine bekannten Kontakte.</div>";
+  }
+  h += "<div class='mt-sec'>&#128218; Ereignisse</div>";
+  if (ev === null) {
+    h += "<div class='mt-none'>Archiv wird geladen \u2026</div>";
+  } else if (!ev.length) {
+    h += "<div class='mt-none'>Noch nichts erlebt.</div>";
+  } else {
+    ev.slice(0, 4).forEach(function (k) {
+      h += "<div class='mt-li'>\u2022 <b>" + esc("Termin " + (k.termin || "?")) + ":</b> " + esc(k.ereignis || k.beschreibung || "") + "</div>";
+    });
+    if (ev.length > 4) h += "<div class='mt-li mt-more'>+ " + (ev.length - 4) + " weitere</div>";
+  }
+  h += "<div class='mt-archiv'><a id='maptipArchivLink'>&#128269; Im Archiv suchen</a></div>";
+  return h;
+}
+function mapTipAfterRender(w) {
+  var lk = document.getElementById("maptipArchivLink");
+  if (lk) lk.onclick = function () {
+    hideMapTip();
+    setMode("archiv");
+    document.getElementById("archivQ").value = w.n;
+    archivSuchen();
+  };
+}
+function showMapTip(w, e) {
+  var tip = document.getElementById("maptip");
+  if (!tip) return;
+  MAPTIP_W = w;
+  tip.innerHTML = mapTipHTML(w);
+  mapTipAfterRender(w);
+  tip.style.display = "block";
+  moveMapTip(e);
+  if (!ARCHIV) archivLaden(function () {
+    if (MAPTIP_W === w && tip.style.display !== "none") {
+      tip.innerHTML = mapTipHTML(w);
+      mapTipAfterRender(w);
+    }
+  });
+}
+function moveMapTip(e) {
+  var tip = document.getElementById("maptip");
+  if (!tip || tip.style.display === "none") return;
+  var x = e.clientX + 14, y = e.clientY + 14;
+  var tw = tip.offsetWidth || 300, th = tip.offsetHeight || 160;
+  if (x + tw > (window.innerWidth || 1200)) x = e.clientX - tw - 12;
+  if (y + th > (window.innerHeight || 800)) y = e.clientY - th - 12;
+  tip.style.left = Math.max(4, x) + "px";
+  tip.style.top = Math.max(4, y) + "px";
+}
+function hideMapTip() {
+  var tip = document.getElementById("maptip");
+  MAPTIP_W = null;
+  if (tip) { tip.style.display = "none"; tip.innerHTML = ""; }
 }
 
 // ---------- Modus ----------
@@ -923,24 +1022,8 @@ function renderHome() {
         (x.f.betrag ? " \u00b7 " + fmt(x.f.betrag) + " Cr" : "") + "</div>";
     }).join("") || "<div class='note'>Nichts f\u00e4llig \u2013 entspannt im Hyperraum.</div>") +
     "<div class='note' style='margin-top:8px'>Spielzeit: <b>" + sternzeit() + "</b> \u00b7 alle Fristen laufen gegen das Spielzeit-Referenzdatum (daten.json \u201as spiel\u2019), nicht gegen das echte Datum.</div>";
-  document.getElementById("homeNews").innerHTML = "<div class='note' style='margin:0 0 8px 0'>Galnet \u2013 Schlagzeilen aus den Marches</div>" +
-    vis(NEWS).map(function (n2) {
-      return "<div class='newsItem'><div class='nsource'>" + esc(n2.welt) + "<br>" + esc(n2.tag || "") + "</div><div class='ntext'>" + esc(n2.text) + "</div></div>";
-    }).join("") || "<div class='note'>Keine Meldungen.</div>";
-  document.getElementById("homeDice").innerHTML = "<div class='note' style='margin:12px 0 8px 0'>Bordcomputer \u2013 W\u00fcrfelhilfe (2W6)</div>" +
-    "<div class='dice'><div><label style='font-size:12px;color:#8ea0cc;display:block;margin-bottom:3px'>Zielwert</label>" +
-    "<select id='diceZiel' style='min-width:150px'><option value='6'>6 \u2013 Einfach</option><option value='8' selected>8 \u2013 Standard</option><option value='10'>10 \u2013 Schwer</option><option value='12'>12 \u2013 Extrem</option></select></div>" +
-    "<div class='tab' style='background:#ffd166;color:#111;border-color:#ffd166' onclick='rollDice()'>&#127922; W\u00fcrfeln</div>" +
-    "<div class='dieres' id='diceRes'>Bereit.</div></div>";
   updateSternzeit();
   document.getElementById("bootline").innerHTML = "HIGHNDRY \u00b7 BORDCOMPUTER \u00b7 " + sternzeit() + " \u00b7 ALLE SYSTEME NOMINAL <span class='cur'>&#9612;</span>";
-}
-function rollDice() {
-  var ziel = parseInt(document.getElementById("diceZiel").value, 10);
-  var d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
-  var sum = d1 + d2;
-  document.getElementById("diceRes").innerHTML = "&#127922; " + d1 + " + " + d2 + " = <b>" + sum + "</b> vs. " + ziel + " \u2192 " +
-    (sum >= ziel ? "<span class='pos'>Erfolg \u00b7 Effekt +" + (sum - ziel) + "</span>" : "<span class='neg'>Misslungen (" + (ziel - sum) + " daneben)</span>");
 }
 var bootTyped = false;
 function typeBoot() {
@@ -980,7 +1063,6 @@ function buildSearch() {
   (SHIP.bekannteFeinde || []).forEach(function (fe) { SIDX.push({ kind: "Gegner", label: fe.name, sub: fe.ort || "", hay: (fe.name + " " + (fe.grund || "")).toLowerCase(), act: function () { setMode("ship"); } }); });
   (SHIP.inventar || []).forEach(function (i2) { SIDX.push({ kind: "Inventar", label: i2.item, sub: i2.ort || "", hay: (i2.item || "").toLowerCase(), act: function () { setMode("ship"); } }); });
   GUETER.forEach(function (g) { SIDX.push({ kind: "Gut", label: g.g, sub: "Handelsgut", hay: g.g.toLowerCase(), act: function () { setMode("find"); document.getElementById("gut").value = g.g; renderFind(); } }); });
-  vis(NEWS).forEach(function (n2) { SIDX.push({ kind: "Galnet", label: n2.welt, sub: (n2.text || "").slice(0, 60) + "\u2026", hay: (n2.welt + " " + n2.text).toLowerCase(), act: function () { setMode("home"); } }); });
 }
 var gsr = document.getElementById("gsearchResults");
 document.getElementById("gsearch").oninput = function () {
@@ -1505,8 +1587,10 @@ function archivFetch(path) {
   }
   return tryNext();
 }
+var ARCHIV_CBS = [];
 function archivLaden(cb) {
   if (ARCHIV) return cb();
+  if (cb) ARCHIV_CBS.push(cb);
   if (ARCHIV_LADE) { setArchivStatus("Archiv wird geladen ..."); return; }
   ARCHIV_LADE = true;
   setArchivStatus("lade Archiv ...");
@@ -1532,7 +1616,8 @@ function archivLaden(cb) {
     ARCHIV_LADE = false;
     ARCHIV_STATUS = prot.length + " Protokolle \u00b7 " + res[1].rows.length + " Kalender-Eintr\u00e4ge \u00b7 " + res[2].rows.length + " Buchungen";
     setArchivStatus(ARCHIV_STATUS);
-    cb();
+    var cbs = ARCHIV_CBS; ARCHIV_CBS = [];
+    cbs.forEach(function (c) { try { c(); } catch (e2) {} });
   });
 }
 function archivTerms(ql) {
@@ -1734,12 +1819,11 @@ function syncAuto() {
     if (!d) return;
     var j = JSON.stringify(d);
     if (LASTJSON && j !== LASTJSON) {
-      var altStory = STORY.length, altShip = JSON.stringify(SHIP), altNews = NEWS.length;
+      var altStory = STORY.length, altShip = JSON.stringify(SHIP);
       localStorage.setItem(LS_DATA, j);
       applyData(d);
       var msg = [];
       if (STORY.length !== altStory) msg.push(Math.abs(STORY.length - altStory) + " Story-Eintrag(äge)");
-      if (NEWS.length !== altNews) msg.push("Galnet-News");
       if (JSON.stringify(SHIP) !== altShip) msg.push("Schiff aktualisiert");
       if (!msg.length) msg.push("Daten aktualisiert");
       var st = document.getElementById("syncStatus");
