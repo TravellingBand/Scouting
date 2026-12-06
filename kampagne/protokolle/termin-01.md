@@ -1,7 +1,7 @@
 # Termin 1: Start auf Flamarion & der Datenkristall
 
 - **Status:** abgeschlossen
-- **Orte:** Flamarion (0930), 567-908, Walston (1131)
+- **Orte:** Flamarion (0930), 567-908, Walston (1232)
 - **Quellen:** Erster Termin.docx (Spieler-Protokoll), daten.json v5
 
 ## Zusammenfassung
