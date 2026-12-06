@@ -61,13 +61,15 @@
   .kcard.cl { cursor: pointer; }
   .kcard.cl:hover { border-color: #ffd166; }
   #focusinfo { font-size: 12px; color: #ffd166; padding: 4px 8px 0 8px; }
-  #maptip { position: fixed; display: none; pointer-events: none; z-index: 80; max-width: 320px; background: #101830; border: 1px solid #2b3a67; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #c9d4ef; box-shadow: 0 8px 24px rgba(0,0,0,.5); line-height: 1.5; }
+  #maptip { position: fixed; display: none; cursor: default; z-index: 80; max-width: 320px; background: #101830; border: 1px solid #2b3a67; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #c9d4ef; box-shadow: 0 8px 24px rgba(0,0,0,.5); line-height: 1.5; }
   #maptip .mt-kopf { font-size: 14px; font-weight: 700; color: #fff; }
   #maptip .mt-hex { color: #ffd166; font-weight: 400; font-size: 12px; }
   #maptip .mt-uwp { color: #8ea0cc; font-size: 11.5px; margin: 2px 0 6px 0; }
   #maptip .mt-sec { color: #ffd166; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin: 7px 0 3px 0; }
   #maptip .mt-li { padding: 1px 0; }
   #maptip .mt-more { color: #8ea0cc; font-style: italic; }
+  #maptip .mt-toggle { color: #4d7cfe; cursor: pointer; text-decoration: underline; font-weight: 600; margin-top: 3px; }
+  #maptip .mt-toggle:hover { color: #7fa3ff; }
   #maptip .mt-none { color: #8ea0cc; font-style: italic; }
   #maptip .mt-archiv { margin-top: 8px; padding-top: 7px; border-top: 1px solid #2b3a67; }
   #maptip .mt-archiv a { color: #4d7cfe; cursor: pointer; text-decoration: underline; font-weight: 600; }
@@ -841,7 +843,7 @@ function drawMap() {
     el("circle", { cx: p[0], cy: p[1], r: 16, fill: "rgba(0,0,0,0)", stroke: "none" }, g);
     g.addEventListener("mouseenter", (function (ww) { return function (e) { showMapTip(ww, e); }; })(w));
     g.addEventListener("mousemove", moveMapTip);
-    g.addEventListener("mouseleave", hideMapTip);
+    g.addEventListener("mouseleave", scheduleHideMapTip);
   });
 }
 function hexPts(x, y, r) {
@@ -862,7 +864,8 @@ function clickWorld(w) {
 }
 
 // ---------- Karten-Tooltip (Hover: Personen + Ereignisse) ----------
-var MAPTIP_W = null;
+var MAPTIP_W = null, MAPTIP_OPEN_P = false, MAPTIP_OPEN_E = false, MAPTIP_HIDE_TO = null, MAPTIP_X = 0, MAPTIP_Y = 0;
+var MAPTIP_MAX = 3;
 function worldPersonen(w) {
   return vis(PERSONEN).filter(function (p) {
     return p.hexHeimat === w.h || p.hexAktuell === w.h || hexFromText(p.ort) === w.h ||
@@ -876,36 +879,83 @@ function worldEreignisse(w) {
     return ((k.ort || "").toLowerCase().indexOf(n) !== -1);
   });
 }
+function kalKey(k) {
+  var tn = parseInt((k.termin || "").replace(/\D/g, ""), 10) || 0;
+  var m = /-(\d+)$/.exec(k.id || "");
+  return tn * 1000 + (m ? parseInt(m[1], 10) : 0);
+}
+function personWords(p) {
+  return (p.name || "").split(/\s+/).map(function (x) { return x.replace(/[^\w\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df-]/g, ""); })
+    .filter(function (x) { return x.length > 2 && ["Prof.", "Prof", "Boss", "Dr.", "Dr", "Sir", "Ex"].indexOf(x) === -1; });
+}
+function sortPersonen(ps, evs) {
+  var evS = (evs || []).slice().sort(function (a, b) { return kalKey(b) - kalKey(a); });
+  function lastMention(p) {
+    var words = personWords(p);
+    if (!words.length) return -1;
+    for (var i = 0; i < evS.length; i++) {
+      var txt = ((evS[i].ort || "") + " " + (evS[i].ereignis || "") + " " + (evS[i].beschreibung || "")).toLowerCase();
+      for (var j = 0; j < words.length; j++) if (txt.indexOf(words[j].toLowerCase()) !== -1) return i;
+    }
+    return -1;
+  }
+  return ps.slice().sort(function (a, b) {
+    var ra = lastMention(a), rb = lastMention(b);
+    if (ra === -1 && rb === -1) return 0;
+    if (ra === -1) return 1;
+    if (rb === -1) return -1;
+    return ra - rb;
+  });
+}
 function mapTipHTML(w) {
   var ps = worldPersonen(w);
   var ev = worldEreignisse(w);
+  var evs = ev ? ev.slice().sort(function (a, b) { return kalKey(b) - kalKey(a); }) : null;
+  ps = sortPersonen(ps, evs);
   var h = "<div class='mt-kopf'>" + esc(w.n) + " <span class='mt-hex'>(" + esc(w.h) + ")</span></div>" +
     "<div class='mt-uwp'>UWP " + esc(w.uwp || "-") + " \u00b7 TL " + esc(String(w.tl != null ? w.tl : "-")) + "</div>";
-  if (ps.length) {
-    h += "<div class='mt-sec'>&#128100; Personen</div>";
-    ps.slice(0, 5).forEach(function (p) {
+  h += "<div class='mt-sec'>&#128100; Personen <span style='color:#8ea0cc;text-transform:none;letter-spacing:0'>(zuletzt getroffen)</span></div>";
+  if (!ps.length) {
+    h += "<div class='mt-none'>Keine bekannten Kontakte.</div>";
+  } else {
+    var pShow = MAPTIP_OPEN_P ? ps.length : Math.min(MAPTIP_MAX, ps.length);
+    ps.slice(0, pShow).forEach(function (p) {
       var ctx = p.hexHeimat === w.h ? "Heimat" : (p.hexAktuell === w.h ? "aktuell hier" : "Aufenthalt");
       h += "<div class='mt-li'>\u2022 <b>" + esc(p.name) + "</b> \u2013 " + esc(p.rolle || "") + " <span style='color:#8ea0cc'>(" + ctx + ")</span></div>";
     });
-    if (ps.length > 5) h += "<div class='mt-li mt-more'>+ " + (ps.length - 5) + " weitere</div>";
-  } else {
-    h += "<div class='mt-sec'>&#128100; Personen</div><div class='mt-none'>Keine bekannten Kontakte.</div>";
+    if (ps.length > MAPTIP_MAX) h += "<div class='mt-toggle' id='mtMoreP'>" +
+      (MAPTIP_OPEN_P ? "\u25b2 weniger anzeigen" : "\u25be +" + (ps.length - MAPTIP_MAX) + " weitere anzeigen") + "</div>";
   }
-  h += "<div class='mt-sec'>&#128218; Ereignisse</div>";
+  h += "<div class='mt-sec'>&#128218; Ereignisse <span style='color:#8ea0cc;text-transform:none;letter-spacing:0'>(neueste zuerst)</span></div>";
   if (ev === null) {
     h += "<div class='mt-none'>Archiv wird geladen \u2026</div>";
-  } else if (!ev.length) {
+  } else if (!evs.length) {
     h += "<div class='mt-none'>Noch nichts erlebt.</div>";
   } else {
-    ev.slice(0, 4).forEach(function (k) {
+    var eShow = MAPTIP_OPEN_E ? evs.length : Math.min(MAPTIP_MAX, evs.length);
+    evs.slice(0, eShow).forEach(function (k) {
       h += "<div class='mt-li'>\u2022 <b>" + esc("Termin " + (k.termin || "?")) + ":</b> " + esc(k.ereignis || k.beschreibung || "") + "</div>";
     });
-    if (ev.length > 4) h += "<div class='mt-li mt-more'>+ " + (ev.length - 4) + " weitere</div>";
+    if (evs.length > MAPTIP_MAX) h += "<div class='mt-toggle' id='mtMoreE'>" +
+      (MAPTIP_OPEN_E ? "\u25b2 weniger anzeigen" : "\u25be +" + (evs.length - MAPTIP_MAX) + " weitere anzeigen") + "</div>";
   }
   h += "<div class='mt-archiv'><a id='maptipArchivLink'>&#128269; Im Archiv suchen</a></div>";
   return h;
 }
 function mapTipAfterRender(w) {
+  var tip = document.getElementById("maptip");
+  var toggles = [["mtMoreP", "p"], ["mtMoreE", "e"]];
+  toggles.forEach(function (t) {
+    var b = document.getElementById(t[0]);
+    if (!b) return;
+    b.onclick = function (ev2) {
+      if (ev2 && ev2.stopPropagation) ev2.stopPropagation();
+      if (t[1] === "p") MAPTIP_OPEN_P = !MAPTIP_OPEN_P; else MAPTIP_OPEN_E = !MAPTIP_OPEN_E;
+      tip.innerHTML = mapTipHTML(w);
+      mapTipAfterRender(w);
+      moveMapTip({ clientX: MAPTIP_X, clientY: MAPTIP_Y });
+    };
+  });
   var lk = document.getElementById("maptipArchivLink");
   if (lk) lk.onclick = function () {
     hideMapTip();
@@ -917,7 +967,9 @@ function mapTipAfterRender(w) {
 function showMapTip(w, e) {
   var tip = document.getElementById("maptip");
   if (!tip) return;
+  if (MAPTIP_HIDE_TO) { clearTimeout(MAPTIP_HIDE_TO); MAPTIP_HIDE_TO = null; }
   MAPTIP_W = w;
+  MAPTIP_OPEN_P = false; MAPTIP_OPEN_E = false;
   tip.innerHTML = mapTipHTML(w);
   mapTipAfterRender(w);
   tip.style.display = "block";
@@ -926,12 +978,14 @@ function showMapTip(w, e) {
     if (MAPTIP_W === w && tip.style.display !== "none") {
       tip.innerHTML = mapTipHTML(w);
       mapTipAfterRender(w);
+      moveMapTip({ clientX: MAPTIP_X, clientY: MAPTIP_Y });
     }
   });
 }
 function moveMapTip(e) {
   var tip = document.getElementById("maptip");
   if (!tip || tip.style.display === "none") return;
+  MAPTIP_X = e.clientX; MAPTIP_Y = e.clientY;
   var x = e.clientX + 14, y = e.clientY + 14;
   var tw = tip.offsetWidth || 300, th = tip.offsetHeight || 160;
   if (x + tw > (window.innerWidth || 1200)) x = e.clientX - tw - 12;
@@ -940,10 +994,23 @@ function moveMapTip(e) {
   tip.style.top = Math.max(4, y) + "px";
 }
 function hideMapTip() {
+  if (MAPTIP_HIDE_TO) { clearTimeout(MAPTIP_HIDE_TO); MAPTIP_HIDE_TO = null; }
   var tip = document.getElementById("maptip");
-  MAPTIP_W = null;
+  MAPTIP_W = null; MAPTIP_OPEN_P = false; MAPTIP_OPEN_E = false;
   if (tip) { tip.style.display = "none"; tip.innerHTML = ""; }
 }
+function scheduleHideMapTip() {
+  if (MAPTIP_HIDE_TO) clearTimeout(MAPTIP_HIDE_TO);
+  MAPTIP_HIDE_TO = setTimeout(hideMapTip, 320);
+}
+(function () {
+  var tip = document.getElementById("maptip");
+  if (!tip) return;
+  tip.addEventListener("mouseenter", function () {
+    if (MAPTIP_HIDE_TO) { clearTimeout(MAPTIP_HIDE_TO); MAPTIP_HIDE_TO = null; }
+  });
+  tip.addEventListener("mouseleave", function () { hideMapTip(); });
+})();
 
 // ---------- Modus ----------
 function esc(t) { return String(t == null ? "" : t).replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
