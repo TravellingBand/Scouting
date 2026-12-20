@@ -10,3 +10,5 @@ Spielstand-Konsole der Traveller-Kampagne (Spinward Marches Südwest).
 - Portraits (`portrait-*.jpg`) – Charakterbilder, werden von der Konsole automatisch mitgeladen.
 
 Änderungen an `daten.json` (z. B. Credits, Spielzeit) können direkt im Browser über den Stift-Button vorgenommen werden.
+
+**SL:** Interaktive Einführung (Pop-up-Tour): https://travellingband.github.io/Scouting/sl-tutorial.html · ausführliches Handbuch: `SL-TUTORIAL.md`

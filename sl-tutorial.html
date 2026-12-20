@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SL-Guided Tour · Traveller-Kampagne</title>
+<style>
+:root{--bg:#0d1330;--panel:#101830;--border:#2b3a67;--muted:#93a3c8;--accent:#ffd166;--hl:#ff4d4d;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:#fff;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+#wrap{max-width:900px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px;min-height:420px;position:relative}
+.stepnum{color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.card h2{margin:6px 0 10px;font-size:19px}
+.card p,.card li{font-size:14px;line-height:1.55;color:#dbe3ff}
+.card ul{padding-left:20px;margin:8px 0}
+.btn{background:var(--accent);color:#111;border:none;border-radius:9px;padding:9px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.btn.sec{background:#1a2547;color:#fff;border:1px solid var(--border)}
+.btn:disabled{opacity:.4;cursor:default}
+.foot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:#2b3a67}
+.dot.on{background:var(--accent)}
+/* GitHub-Mock */
+.gh{background:#fff;border-radius:10px;overflow:hidden;margin:14px 0;color:#1f2328;font-size:13px;border:1px solid #d0d7de}
+.ghbar{background:#24292f;color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.ghbar .logo{font-weight:800}
+.ghbar .crumb{opacity:.85}
+.ghtabs{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid #d0d7de;background:#f6f8fa;font-weight:600}
+.ghtab{padding:6px 10px;border-radius:6px}
+.ghtab.on{background:#fff;border:1px solid #d0d7de;color:#1f2328}
+.ghbody{padding:16px}
+.ghrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eaeef2}
+.ghbtn{background:#1f883d;color:#fff;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:600}
+.ghbtn.gray{background:#f6f8fa;color:#1f2328;border:1px solid rgba(31,35,40,.15)}
+.hl{outline:2.5px solid var(--hl);outline-offset:2px;border-radius:6px;animation:pulse 1.4s infinite;padding:2px 6px}
+@keyframes pulse{0%,100%{outline-color:var(--hl);box-shadow:0 0 0 4px rgba(255,77,77,.25)}50%{outline-color:#ffb3b3;box-shadow:0 0 0 8px rgba(255,77,77,.12)}}
+.callout{background:#1a2547;border:1px solid var(--border);border-radius:9px;padding:10px 14px;font-size:13px;color:#ffd166;margin-top:12px}
+.arrow{color:var(--hl);font-weight:700}
+code{background:#1a2547;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#ffd166}
+.chk{list-style:none;padding:0}
+.chk li{padding:4px 0}
+.chk input{margin-right:8px}
+@media (max-width:640px){.card{padding:16px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<h1>🚀 SL-Guided Tour: GitHub &amp; die Kampagnen-Konsole</h1>
+<div class="sub">TravellingBand/Scouting · Pop-up-Führung Schritt für Schritt · Pfeiltasten ← → funktionieren auch</div>
+<div class="card" id="stage"></div>
+<div class="foot">
+<button class="btn sec" id="prev" onclick="go(-1)">← Zurück</button>
+<button class="btn" id="next" onclick="go(1)">Weiter →</button>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+<script>
+var ghHeader = function(active){
+  var tabs = ["Code","Issues","Pull requests","Actions","Projects","Settings"];
+  var h = "";
+  for (var i=0;i<tabs.length;i++){
+    var cls = "ghtab" + (tabs[i]===active ? " on" : "");
+    var inner = tabs[i];
+    if (tabs[i]==="Settings") inner = '<span class="hl">⚙ Settings</span>';
+    h += '<div class="'+cls+'">'+inner+'</div>';
+  }
+  return '<div class="gh"><div class="ghbar"><span class="logo">⌥</span><span class="crumb">TravellingBand / <b>Scouting</b></span></div><div class="ghtabs">'+h+'</div>';
+};
+var close = function(){ return '</div>'; };
+
+var STEPS = [
+{
+ title:"Am besten starten: Claude (Anthropic) integrieren",
+ body:'<p>Bevor du GitHub kennst, eine Empfehlung, wie du Claude optimal einbindest, damit du später alles <b>selbst bauen und steuern</b> kannst:</p>'
+ +'<ul><li><b>1. claude.ai-Project (sofort möglich):</b> Erstelle auf claude.ai ein Project "Traveller-Kampagne" und lade <code>daten.json</code>, <code>index.html</code> und <code>SL-TUTORIAL.md</code> als Project-Knowledge hoch. Claude kennt dann die Kampagne und liefert dir fertigen Code zum Einfügen.</li>'
+ +'<li><b>2. Claude Code (empfohlen, wenn im Abo enthalten):</b> Installiere GitHub Desktop, klone das Repo, starte Claude Code im Repo-Ordner. Dann kann Claude <b>direkt</b> Dateien ändern, committen und pushen, du sagst nur noch, was gewollt ist.</li>'
+ +'<li><b>3. Claude auf GitHub (optional):</b> Als Admin kannst du die Anthropic-GitHub-App verbinden und später in Issues/PRs <code>@claude</code> benutzen, z. B. "@claude ergänze die fehlenden Weltdaten".</li></ul>'
+ +'<div class="callout">💡 Standard-Anweisung an Claude, egal wo: "Keine Feldnamen/Top-Level-Keys in daten.json umbauen, version um 1 erhöhen, updatedAt setzen, keine Binärdateien committen."</div>'
+},{ title:"Schritt 1: Die Einladung annehmen",
+ body:'<p>Du erhältst eine E-Mail von GitHub oder eine Benachrichtigung (Glocke oben rechts auf github.com). Klicke dich durch und bestätige.</p>',
+ mock: '<div class="gh"><div class="ghbar"><span class="logo">✉</span><span class="crumb">GitHub &lt;noreply@github.com&gt;</span></div><div class="ghbody"><div class="ghrow"><div><b>Einladung: TravellingBand/Scouting</b><br><span style="color:#656d76">Du wurdest als Collaborator eingeladen.</span></div><span class="hl ghbtn">Accept invitation</span></div></div></div>'
+ +'<div class="callout">✅ Check danach: Wenn du im Repo den Reiter <span class="arrow">⚙ Settings</span> siehst, hast du Admin-Rechte.</div>'
+},{ title:"Schritt 2: Das Repo verstehen",
+ body:'<p>Das Repository ist eure Kampagnen-Zentrale. Die wichtigsten Dateien: <code>daten.json</code> (alle Daten), <code>index.html</code> (die Konsole), <code>SL-TUTORIAL.md</code> (das ausführliche Handbuch). Die Spieler-Website: travellingband.github.io/Scouting/</p>',
+ mock: ghHeader("Code")+'<div class="ghbody"><div class="ghrow"><div>📄 <b>daten.json</b> <span style="color:#656d76">Kampagnendaten · Version &amp; updatedAt innen</span></div><span class="hl ghbtn gray">✏️ Bearbeiten (Bleistift)</span></div><div class="ghrow"><div>📄 <b>index.html</b> <span style="color:#656d76">Die Konsole (lädt daten.json)</span></div></div><div class="ghrow"><div>📄 <b>SL-TUTORIAL.md</b> <span style="color:#656d76">Dein Handbuch</span></div></div></div>'+close()
+},{ title:"Schritt 3: Dateien direkt im Browser ändern",
+ body:'<p>Der wichtigste Vorgang: Datei öffnen → <b>Bleistift</b> oben rechts → ändern → committen. Die Website aktualisiert sich innerhalb von 1–2 Minuten automatisch.</p>',
+ mock: ghHeader("Code")+'<div class="ghbody"><div class="ghrow"><div><b>daten.json</b></div><span class="hl ghbtn gray">✏️</span></div><div style="background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:10px;margin-top:10px;font-family:monospace;font-size:12px">"updatedAt": "2026-12-20",<br>&nbsp;&nbsp;"version": 7,<br>&nbsp;&nbsp;"chars": [ … ]</div><div style="margin-top:12px"><span class="hl ghbtn">Commit changes</span> &nbsp; <span style="color:#656d76">Commit message: "Spielzeit aktualisiert"</span></div></div>'+close()
+ +'<div class="callout">⚠️ Regeln für daten.json: keine Feldnamen umbauen, keine Top-Level-Keys entfernen, <code>version</code> um 1 erhöhen und <code>updatedAt</code> auf heute setzen.</div>'
+},{ title:"Schritt 4: Historie & Rollback",
+ body:'<p>Nichts kann kaputtgehen: Jede Änderung ist ein Commit mit vollständiger Historie. Commits-Liste öffnen → alte Version ansehen → bei Bedarf "Revert" (Änderung rückgängig machen).</p>',
+ mock: ghHeader("Code")+'<div class="ghbody"><div class="ghrow"><div><b>Commits</b> · 12</div><span class="hl ghbtn gray">Geschichte anzeigen</span></div><div class="ghrow"><div>✅ "SL-Tutorial: Tippfehler korrigiert" <span style="color:#656d76">vor 2 Tagen</span></div></div><div class="ghrow"><div>✅ "SL-Tutorial: GitHub-Einführung …" <span style="color:#656d76">vor 2 Tagen</span></div></div></div>'+close()
+},{ title:"Schritt 5: Rechte verwalten (Kernstück)",
+ body:'<p>Über <b>Settings → Collaborators</b> (bzw. <b>Access</b> bei Organisations-Repos) siehst du jede Person mit ihrer Rolle, lädst neue ein (z. B. Spieler) und kannst Rollen ändern oder entfernen. Rollen: <b>Read</b> = nur lesen, <b>Write</b> = committen, <b>Admin</b> = alles (Settings, Rechte, Pages). Als SL willst du Admin.</p>',
+ mock: ghHeader("Settings")+'<div class="ghbody"><div style="font-weight:700;margin-bottom:6px">Manage access</div><div class="ghrow"><div>👤 Spielleiter</div><span class="hl">Admin ▾</span></div><div class="ghrow"><div>👤 Matthias</div><span>Admin ▾</span></div><div class="ghrow"><div>👤 Spieler (Beispiel)</div><span>Read ▾</span></div><div style="margin-top:12px"><span class="hl ghbtn">+ Add people</span></div></div>'+close()
+},{ title:"Schritt 6: main-Branch schützen (mit Bedacht)",
+ body:'<p><b>Settings → Branches → Add rule</b> für <code>main</code>: Du kannst verlangen, dass Änderungen nur über Pull Requests laufen, oder Pushen auf bestimmte Personen beschränken.</p>',
+ mock: ghHeader("Settings")+'<div class="ghbody"><div style="font-weight:700;margin-bottom:6px">Branch rules → Branch name pattern: <code>main</code></div><div class="ghrow"><div>Require a pull request before merging</div><span class="hl">☐</span></div><div class="ghrow"><div>Restrict who can push to matching branches</div><span class="hl">☐</span></div></div>'+close()
+ +'<div class="callout">⚠️ Nicht zu fest sperren: Der Auto-Abgleich committet automatisch Spieler-Notizen direkt nach main. "Do not allow bypassing" nur bewusst setzen, sonst blockierst du ihn.</div>'
+},{ title:"Schritt 7: Die Website (GitHub Pages)",
+ body:'<p><b>Settings → Pages</b>: Hier steht, aus welchem Branch veröffentlicht wird (main / root), hier kannst du eine eigene Domain eintragen oder die Veröffentlichung deaktivieren.</p>',
+ mock: ghHeader("Settings")+'<div class="ghbody"><div style="font-weight:700">GitHub Pages</div><div class="ghrow"><div>Source</div><span class="hl">Branch: main ▾ / ▾ (root)</span></div><div class="ghrow"><div>Custom domain</div><span style="color:#656d76">(optional)</span></div><div class="ghrow"><div>Live-URL</div><span style="color:#0969da">travellingband.github.io/Scouting/</span></div></div></div>'+close()
+},{ title:"Schritt 8: Org-Ebene (falls TravellingBand eine Organisation ist)",
+ body:'<p>Wenn der Repo-Besitzer eine Organisation ist, steuerst du das Fundament unter <b>github.com/TravellingBand → Settings</b>: <b>People</b> (Mitglieder, Rollen Owner/Moderator/Mitglied), <b>Member privileges</b> (Standardrechte) und <b>Teams</b> (z. B. Team "SL" mit Admin, Team "Spieler" mit Read).</p>',
+ mock:'<div class="gh"><div class="ghbar"><span class="logo">⌥</span><span class="crumb">TravellingBand · Organization Settings</span></div><div class="ghbody"><div class="ghrow"><div>People</div><span class="hl">Mitglieder &amp; Rollen verwalten</span></div><div class="ghrow"><div>Member privileges</div><span>Basisrechte aller Mitglieder</span></div><div class="ghrow"><div>Teams</div><span>Gruppen &amp; Repo-Zugriffe</span></div></div></div>'
+},{ title:"Schritt 9: Mit Claude weiterbauen",
+ body:'<p>Ab hier gilt die Claude-Info vom Anfang: claude.ai-Project für schnelle Änderungen, Claude Code für direkte Arbeit am Repo. Bewährte Anweisungen:</p>'
+ +'<ul><li>"Erhöhe in daten.json die Version, setze updatedAt und füge im chars-Array den neuen Spieler hinzu: { … }"</li><li>"Erweitere index.html im Tab Personen &amp; Welten um einen Upload-Button auf URL X."</li><li>"Fasse diese Spieler-Notizen im story-Eintrag für Termin 5 zusammen."</li></ul>'
+ +'<div class="callout">📄 Das ausführliche Handbuch mit allen Details liegt im Repo: <b>SL-TUTORIAL.md</b> – auch als Druck/Referenz-Version.</div>'
+},{ title:"Fertig! Deine Kontroll-Checkliste",
+ body:'<ul class="chk">'
+ +'<li><input type="checkbox"> Einladung angenommen · Admin-Recht verifiziert (Settings-Reiter sichtbar)</li>'
+ +'<li><input type="checkbox"> Weiß, wo ich Dateien bearbeite (Bleistift) und committet</li>'
+ +'<li><input type="checkbox"> Weiß, wo Rechte laufen (Settings → Collaborators/Access)</li>'
+ +'<li><input type="checkbox"> Branch-Protection für main geprüft (Auto-Abgleich nicht blockiert)</li>'
+ +'<li><input type="checkbox"> Weiß, wo die Website veröffentlicht wird (Settings → Pages)</li>'
+ +'<li><input type="checkbox"> Claude eingebunden (Project oder Claude Code)</li>'
+ +'<li><input type="checkbox"> Erste eigene Änderung committet 🎉</li></ul>'
+ +'<div class="callout">🔁 Du kannst die Tour jederzeit neu starten: einfach die Seite neu laden. Fragen an Matthias oder Claude mit dem Repo als Kontext.</div>'
+}
+];
+
+var i = 0;
+function dots(){ var d=""; for(var k=0;k<STEPS.length;k++){ d+='<div class="dot'+(k===i?" on":"")+'"></div>'; } document.getElementById("dots").innerHTML=d; }
+function render(){
+  var s = STEPS[i];
+  var num = '<div class="stepnum">'+(i===0 ? "Info vorab" : "Schritt "+i+" / "+(STEPS.length-1))+'</div>';
+  document.getElementById("stage").innerHTML = num + "<h2>"+s.title+"</h2>" + s.body + (s.mock||"");
+  document.getElementById("prev").disabled = (i===0);
+  document.getElementById("next").textContent = (i===STEPS.length-1) ? "Fertig ✓" : "Weiter →";
+  dots();
+}
+function go(d){ var j=i+d; if(j>=0 && j<STEPS.length){ i=j; render(); } }
+document.addEventListener("keydown", function(e){ if(e.key==="ArrowRight") go(1); if(e.key==="ArrowLeft") go(-1); });
+render();
+</script>
+</body>
+</html>
