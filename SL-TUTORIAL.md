@@ -58,7 +58,7 @@ Hier hast du als SL die volle Kontrolle. Alle Punkte erreichst du über den Reit
 3. **Wer direkt auf `main` pushen darf (Änderungsschutz):**
    - **Settings** -> **Branches** -> **Add branch protection rule** für `main`.
    - Nützliche Optionen: "Require a pull request before merging" (niemand darf direkt auf main schreiben, alles über PR), "Restrict who can push" (explizite Liste).
-   - **Achtung:** Wenn der automatische Notiz-Abgleich direkt nach `main` committet, darf `main` nicht so gesperrt werden, dass Roboter/Bots blockiert werden ("Do not allow bypassing"慎重 setzen).
+   - **Achtung:** Wenn der automatische Notiz-Abgleich direkt nach `main` committet, darf `main` nicht so gesperrt werden, dass Roboter/Bots blockiert werden ("Do not allow bypassing" nur bewusst setzen, sonst blockierst du den Auto-Abgleich).
 4. **Die Website (GitHub Pages):**
    - **Settings** -> **Pages**: dort steht, aus welchem Branch/Ordner veröffentlicht wird (aktuell: `main` /root). Hier kannst du auch eine eigene Domain eintragen oder die Veröffentlichung deaktivieren.
 5. **Orga-Ebene (nur wenn TravellingBand eine Organisation ist):**
