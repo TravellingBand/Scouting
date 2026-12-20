@@ -1,3 +1,7 @@
+> ## 👋 Willkommen, Spielleiter!
+> **Neu hier? Starte hier:** 🚀 [SL-Guided Tour öffnen](https://travellingband.github.io/Scouting/sl-tutorial.html) – die interaktive Pop-up-Führung führt dich in ~10 Minuten durch alles: Einladung, Bearbeiten, Rechte, Website und wie du mit Claude (Anthropic) die Kampagne weiterbaust.
+> Ausführliche Referenz: [`SL-TUTORIAL.md`](SL-TUTORIAL.md)
+
 # Scouting
 
 Spielstand-Konsole der Traveller-Kampagne (Spinward Marches Südwest).
