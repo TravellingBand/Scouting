@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-21",
   "worlds": [
     {
       "n": "Asteltine",
@@ -1587,6 +1587,14 @@
       "status": "An Bord / Flamarion",
       "stats": {},
       "notizen": "Pilot der HighnDry."
+    },
+    {
+      "name": "SHIva",
+      "spieler": "SHIva",
+      "rolle": "Spieler-Charakter",
+      "status": "Neu an Bord (Hintergrund folgt)",
+      "stats": {},
+      "notizen": "Neues Crew-Mitglied der HighnDry. Charakter-Hintergrund noch offen ( Screenshots an den Chat schicken, dann ergänzen)."
     }
   ],
   "ship": {
@@ -1894,5 +1902,5 @@
       "text": "Scout-Service-Wegstation meldet vollen Betrieb: mehrere Schiffe in Reparatur. Werft-Slots knapp, Software-Händler Cesari wirbt für Lizenz-Verlängerungen."
     }
   ],
-  "version": 6
+  "version": 7
 }
